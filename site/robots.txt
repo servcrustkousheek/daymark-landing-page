@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trydaymark.in/sitemap.xml

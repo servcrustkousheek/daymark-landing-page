@@ -1,0 +1,59 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.1875rem; --text-xl: 1.5rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 3vw + 0.75rem, 3.25rem); --text-display: clamp(2.5rem, 3.2vw + 1.25rem, 4.75rem);
+  --text-section: clamp(2rem, 1.6vw + 1.25rem, 3.25rem); --text-title: clamp(1.1875rem, 0.5vw + 0.95rem, 1.5rem); --text-lead: clamp(1.125rem, 0.3vw + 1rem, 1.3125rem);
+  /* Daymark motion: decelerate, never bounce */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1); --ease-in: cubic-bezier(0.4, 0, 1, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 100ms; --dur-short: 200ms; --dur-long: 400ms;
+  --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Daymark brand (identity/colors.md), converted to OKLCH */
+  --color-paper: oklch(96.6% 0.006 248);      /* Survey Paper */
+  --color-paper-2: oklch(99.3% 0.003 248);    /* document white */
+  --color-paper-3: oklch(93.6% 0.010 248);    /* Mist well */
+  --color-ink: oklch(26.9% 0.045 247.5);      /* Chart Ink */
+  --color-ink-2: oklch(40.6% 0.035 250.2);    /* Slate 700 */
+  --color-muted: oklch(53.2% 0.034 251.5);    /* Slate 500 */
+  --color-rule: oklch(86% 0.016 248);         /* Hairline */
+  --color-accent: oklch(55.3% 0.174 38.4);    /* Signal, the sun */
+  --color-accent-ink: oklch(99.3% 0.003 248);
+  --color-focus: oklch(55% 0.19 38.4);
+  --color-error: oklch(50.1% 0.178 28.7);
+  --color-success: oklch(48.9% 0.103 157.1);
+  --color-warning: oklch(50.7% 0.112 66.7);   /* Warning, needs review */
+  --color-band: oklch(26.9% 0.045 247.5);     /* Chart Ink band */
+  --color-band-ink: oklch(94.1% 0.009 247.9); /* Mist */
+  --color-band-muted: oklch(78% 0.025 248);
+  --color-band-rule: oklch(40.6% 0.035 250.2);
+  --color-band-accent: oklch(75.1% 0.161 46.8); /* Signal Light */
+  --color-band-focus: oklch(75% 0.17 46.8);
+
+  --font-display: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* one role: form numbers, citations, amounts */
+  --display-weight: 600;
+  --radius-card: 6px; --radius-input: 4px; --radius-pill: 999px; --rule-hair: 1px; --rule-horizon: 2.5px; --shadow-card: 0 1px 2px oklch(20% 0.01 248 / 0.05);
+  --tracking-display: -0.022em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: oklch(20.9% 0.027 249.2);    /* Night */
+    --color-paper-2: oklch(25.8% 0.036 247.8);  /* Night Surface */
+    --color-paper-3: oklch(28.5% 0.036 248);
+    --color-ink: oklch(94.1% 0.009 247.9);      /* Mist */
+    --color-ink-2: oklch(86% 0.016 248);
+    --color-muted: oklch(73.1% 0.029 248.2);    /* Slate 400 */
+    --color-rule: oklch(36% 0.03 249);
+    --color-accent: oklch(75.1% 0.161 46.8);    /* Signal Light */
+    --color-accent-ink: oklch(20.9% 0.027 249.2);
+    --color-focus: oklch(75% 0.17 46.8);
+    --color-error: oklch(73% 0.13 25);
+    --color-success: oklch(76% 0.13 155);
+    --color-warning: oklch(80% 0.12 75);
+    --color-band: oklch(25.8% 0.036 247.8);
+    --color-band-rule: oklch(38% 0.03 249);
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "finance-accounting": {
+    "name": "Finance and accounting",
+    "short": "Bookkeeping, AP and AR, reconciliations and tax prep",
+    "title": "Outsourced bookkeeping and accounting",
+    "description": "Daymark runs bookkeeping, AP and AR, reconciliations, tax prep support and FP&A for US and UK firms. Credentialed accountants check every entry.",
+    "h1": "Books reconciled, every difference investigated.",
+    "lede": "Ledger to tax workpapers, checked and signed off by credentialed accountants.",
+    "returns": "Reconciled books and workpapers, each entry traceable to its bank line or invoice.",
+    "sample": {
+      "title": "Example Coffee Roasters Ltd",
+      "subtitle": "Bank reconciliation, March",
+      "state": "1 query open",
+      "columns": ["Bank line", "Amount", "Matched to", "Source", "Status"],
+      "rows": [
+        { "cells": ["<code>BNK-0312</code>", "<code>£1,200.00</code>", "Invoice <code>INV-2041</code> paid", "<span class=\"cite\">statement p.2</span>"], "status": "ok", "statusText": "Signed off" },
+        { "cells": ["<code>BNK-0318</code>", "<code>£450.00</code>", "Supplier bill <code>BILL-118</code>", "<span class=\"cite\">statement p.2</span>"], "status": "ok", "statusText": "Signed off" },
+        { "cells": ["<code>BNK-0325</code>", "<code>£75.00</code>", "No match, query raised with client", "<span class=\"cite\">statement p.3</span>"], "status": "bad", "statusText": "Query open" }
+      ],
+      "caption": "Sample reconciliation for an example business."
+    },
+    "services": [
+      { "id": "bookkeeping", "name": "Bookkeeping and general ledger", "does": "Entries coded in QuickBooks, Xero or NetSuite.", "returns": "A monthly ledger with the receipt or bill behind each entry." },
+      { "id": "payables", "name": "Accounts payable", "does": "Bills entered, matched and queued for approval.", "returns": "A payment run ready to approve, each bill matched to its PO." },
+      { "id": "receivables", "name": "Accounts receivable", "does": "Invoices issued, payments applied, overdue accounts chased.", "returns": "An aging report with a next action on every open invoice." },
+      { "id": "reconciliation", "name": "Bank reconciliation and audit support", "does": "Accounts reconciled, differences investigated, never forced.", "returns": "Reconciliations and audit schedules that tie to the statements." },
+      { "id": "tax-prep", "name": "Tax prep support", "does": "Returns prepared for your accountant to review.", "returns": "Workpapers for 1040, 1120 and 1065, or MTD-ready VAT returns." },
+      { "id": "reporting", "name": "Budgeting and investor reporting", "does": "Budgets, forecasts and board packs built monthly.", "returns": "A reporting pack with each figure tied to the ledger." }
+    ],
+    "trust": [
+      { "title": "Consent and DPA first", "text": "We work under your client consent forms, NDA and DPA before any ledger or return data moves." },
+      { "title": "Ledgers stay in region", "text": "Accountants review your books in remote desktops on US- or UK-hosted files, with nothing downloaded." }
+    ],
+    "faqs": [
+      { "q": "Do you work in our QuickBooks, Xero or NetSuite file?", "a": "Yes, through user access you grant and can revoke. We confirm the setup on the scoping call." },
+      { "q": "Can our CPA firm use you just for tax season?", "a": "Yes. Start with a sample batch of returns, then keep the same named team through the season." }
+    ],
+    "paired": ["back-office", "insurance"]
+  },
+  "legal": {
+    "name": "Legal",
+    "short": "Contracts, intake, document review and immigration prep",
+    "title": "Outsourced paralegal and legal support services",
+    "description": "Daymark supports law firms with contract redlines, PI intake, medical record summaries, document review and immigration forms, prepared for attorney review.",
+    "h1": "Record summaries that cite the page.",
+    "lede": "Work product prepared for attorney review, under NDA, page by page.",
+    "returns": "Summaries, redlines and review sets prepared for attorney review, each citing its page.",
+    "sample": {
+      "title": "Example Injury Law LLP",
+      "subtitle": "Medical chronology",
+      "state": "1 with reviewer",
+      "columns": ["Date", "Provider", "Finding", "Source", "Status"],
+      "rows": [
+        { "cells": ["<code>2025-03-04</code>", "Example ER", "Cervical strain diagnosed, CT ordered", "<span class=\"cite\">Bates 0012</span>"], "status": "ok", "statusText": "Signed off" },
+        { "cells": ["<code>2025-03-11</code>", "Example Orthopedics", "MRI shows disc herniation at <code>C5-C6</code>", "<span class=\"cite\">Bates 0047</span>"], "status": "ok", "statusText": "Signed off" },
+        { "cells": ["<code>2025-04-02</code>", "Example Physio", "Treatment gap flagged for attorney", "<span class=\"cite\">Bates 0088</span>"], "status": "wait", "statusText": "With reviewer" }
+      ],
+      "caption": "Sample chronology for an example firm."
+    },
+    "services": [
+      { "id": "contracts", "name": "Contract lifecycle support", "does": "Drafting support, playbook redlines and contract abstraction.", "returns": "Redlines and abstracts, each clause cited, for attorney sign-off." },
+      { "id": "intake", "name": "PI and mass tort intake", "does": "Claimant intake screened against your case criteria.", "returns": "Intake files marked qualified or not, with the reason given." },
+      { "id": "medical-records", "name": "Medical record summaries", "does": "Records read into chronologies and summaries.", "returns": "A medical chronology with the Bates page behind each entry." },
+      { "id": "doc-review", "name": "Litigation support and e-discovery", "does": "First-pass document review, coding and privilege tagging.", "returns": "Coded review sets and a draft privilege log for attorney review." },
+      { "id": "ip-research", "name": "IP and patent research", "does": "Prior art and trademark searches run and documented.", "returns": "Search reports listing every reference with its source." },
+      { "id": "immigration", "name": "Immigration paperwork prep", "does": "Forms and supporting documents assembled for attorneys.", "returns": "A draft packet for attorney review, answers tied to client documents." }
+    ],
+    "trust": [
+      { "title": "Attorney supervised", "text": "Everything we prepare is support work for your attorneys to review and approve, and we do not give legal advice." },
+      { "title": "Matter files confidential", "text": "Matter files are covered by NDA, stay US- or UK-hosted and are reviewed in remote desktops with nothing downloaded." }
+    ],
+    "faqs": [
+      { "q": "Are you a law firm?", "a": "No. We prepare work product for your attorneys, who supervise it and sign off before it is used." },
+      { "q": "Are your record summaries just AI output?", "a": "Software drafts the first pass. A credentialed reviewer checks every entry against the page it cites before you see it." }
+    ],
+    "paired": ["real-estate-mortgage", "insurance"]
+  },
+  "real-estate-mortgage": {
+    "name": "Real estate and mortgage",
+    "short": "Property back office, mortgage processing, title and escrow",
+    "title": "Outsourced mortgage processing and property management support",
+    "description": "Daymark handles property management back office, mortgage processing, and title and escrow support for US and UK firms. Specialists check every file.",
+    "h1": "Loan files that tie to the documents.",
+    "lede": "Lease abstracts to closing disclosures, each figure traced to its page.",
+    "returns": "Loan files, lease abstracts and disclosures, each figure tied to its source document.",
+    "sample": {
+      "title": "Example Home Lending LLC",
+      "subtitle": "Income and asset verification",
+      "state": "1 mismatch",
+      "columns": ["Loan", "Item", "Verified figure", "Source", "Status"],
+      "rows": [
+        { "cells": ["<code>LN-2207</code>", "Base income", "<code>$6,000</code> per month", "<span class=\"cite\">W-2 p.1</span>"], "status": "ok", "statusText": "Signed off" },
+        { "cells": ["<code>LN-2207</code>", "Checking balance", "<code>$25,000</code>", "<span class=\"cite\">bank stmt p.3</span>"], "status": "ok", "statusText": "Signed off" },
+        { "cells": ["<code>LN-2215</code>", "Base income", "Paystub and VOE disagree", "<span class=\"cite\">VOE p.2</span>"], "status": "bad", "statusText": "Mismatch" }
+      ],
+      "caption": "Sample verification log for an example lender."
+    },
+    "services": [
+      { "id": "property-management", "name": "Property management back office", "does": "Tenant messages, maintenance dispatch and rent ledgers handled.", "returns": "Logged work orders, with judgment calls escalated to your manager." },
+      { "id": "lease-abstraction", "name": "Lease abstraction", "does": "Key terms pulled from leases and amendments.", "returns": "Lease abstracts with the page and clause behind each term." },
+      { "id": "loan-setup", "name": "Loan setup and processing", "does": "Files opened, documents chased, conditions tracked.", "returns": "A complete loan file with an open conditions list." },
+      { "id": "verification", "name": "Income and asset verification", "does": "Paystubs, W-2s, returns and statements checked.", "returns": "A verification log citing the document page for each figure." },
+      { "id": "underwriting", "name": "Underwriting support", "does": "Files prepared and conditions cleared for underwriters.", "returns": "A condition-by-condition summary ready for the underwriter’s decision." },
+      { "id": "title", "name": "Title search and conveyancing support", "does": "Title chains, liens and search results compiled.", "returns": "A title summary citing each recorded instrument or search result." },
+      { "id": "closing-disclosure", "name": "Closing disclosure prep", "does": "TRID closing disclosures drafted from the loan file.", "returns": "A draft CD with every fee tied to its source document." }
+    ],
+    "trust": [
+      { "title": "Judgment calls escalated", "text": "Tenant disputes, habitability issues and anything outside your rules go to your property manager with the thread attached." },
+      { "title": "Borrower files covered", "text": "NDA and DPA are signed before any borrower file moves, and files stay US- or UK-hosted in remote desktops." }
+    ],
+    "faqs": [
+      { "q": "Do you work in our LOS or property management software?", "a": "Usually, yes, through access you grant and can revoke. We confirm the setup on the scoping call." },
+      { "q": "Do you support UK conveyancing?", "a": "Yes. We prepare title review notes and enquiry lists for your conveyancer to check and send." }
+    ],
+    "paired": ["legal", "finance-accounting"]
+  }
+}

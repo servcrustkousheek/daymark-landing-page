@@ -1,0 +1,58 @@
+[
+ {
+  "shape": "custom: horizon ledger, multi-page (home hub + 10 flat area pages)",
+  "theme": "brand (Daymark, design.md locked)",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "queue ledger (/), area ledger (/<area>/)",
+  "nav": "wordmark, services menu (10 areas, 3 groups), 2 anchors, quiet CTA",
+  "footer": "brand line, three service groups, company column",
+  "imagery": "product built in slots per page; no photographs",
+  "photos": [],
+  "entry": "one reveal: ledger rows settle",
+  "fingerprint": "queue-ledger/compare-table/finder-search/chain/secure-3/ink-close",
+  "sections": [
+   "hero queue",
+   "why work gets redone",
+   "service finder",
+   "checked before it reaches you",
+   "no file reaches a laptop",
+   "close"
+  ],
+  "signature": "a week of finished work across desks, each item cited and signed off",
+  "waived": [
+   "64",
+   "72"
+  ],
+  "prompt": "Daymark outsourcing site: BPO, KPO, ITO, AI data ops; signal over noise; shallow tree",
+  "date": "2026-11-30",
+  "mode": "build"
+ },
+ {
+  "shape": "custom: horizon ledger",
+  "theme": "brand (Daymark)",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "head above full-width horizon rule, checked policy below",
+  "nav": "wordmark left, one quiet action",
+  "footer": "one row: lockup, line, contact",
+  "imagery": "product built in hero slot; no photographs",
+  "photos": [],
+  "entry": "one reveal: checked rows settle",
+  "fingerprint": "hero-ledger/table/dl/process-line/list/faq/ink-close",
+  "sections": [
+   "hero",
+   "bind vs issue table",
+   "bordereaux checks",
+   "review chain",
+   "security",
+   "questions",
+   "free check close"
+  ],
+  "signature": "a GL renewal checked against its binder, cited to page and line",
+  "waived": [
+   "64"
+  ],
+  "prompt": "Daymark landing page for MGAs, free policy check CTA",
+  "date": "2026-11-28",
+  "mode": "build"
+ }
+]

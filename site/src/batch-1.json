@@ -1,0 +1,356 @@
+{
+  "back-office": {
+    "name": "Back office",
+    "short": "Data entry, admin, recruiting, payroll and CRM",
+    "title": "Outsourced back office support",
+    "description": "Daymark runs data entry, admin, recruiting support, payroll inputs, CRM upkeep and catalog work for US and UK businesses. A specialist checks every item first.",
+    "h1": "Records, inboxes and listings, already checked.",
+    "lede": "Admin, data and CRM work from a named team with backup cover.",
+    "returns": "Records, inboxes and listings finished, each entry traceable to its source document.",
+    "sample": {
+      "title": "Example Supply Co.",
+      "subtitle": "Invoice digitization batch",
+      "state": "1 with reviewer",
+      "columns": [
+        "Document",
+        "Field",
+        "Entered",
+        "Source",
+        "Status"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "<code>INV-2041</code>",
+            "Invoice total",
+            "<code>$1,200.00</code>",
+            "<span class=\"cite\">scan p.1</span>"
+          ],
+          "status": "ok",
+          "statusText": "Signed off"
+        },
+        {
+          "cells": [
+            "<code>INV-2042</code>",
+            "PO number",
+            "<code>PO-5510</code>",
+            "<span class=\"cite\">scan p.2</span>"
+          ],
+          "status": "ok",
+          "statusText": "Signed off"
+        },
+        {
+          "cells": [
+            "<code>INV-2047</code>",
+            "Due date",
+            "Smudged on scan, held",
+            "<span class=\"cite\">scan p.1</span>"
+          ],
+          "status": "wait",
+          "statusText": "With reviewer"
+        }
+      ],
+      "caption": "Sample batch for an example supplier."
+    },
+    "services": [
+      {
+        "id": "data-entry",
+        "name": "Data entry and document processing",
+        "does": "OCR output cleaned, paper forms digitized.",
+        "returns": "Structured records, each field tied to its scan."
+      },
+      {
+        "id": "admin",
+        "name": "Admin and virtual assistance",
+        "does": "Calendar, inbox, travel and CRM hygiene.",
+        "returns": "A sorted inbox and a log of what was done."
+      },
+      {
+        "id": "recruiting",
+        "name": "Recruiting support",
+        "does": "Sourcing, LinkedIn outreach, screening and interview scheduling.",
+        "returns": "Screened candidates with notes, booked onto your interviewers’ calendars."
+      },
+      {
+        "id": "payroll",
+        "name": "Payroll and benefits administration",
+        "does": "Payroll inputs prepared, benefits changes processed.",
+        "returns": "A payroll file checked against timesheets."
+      },
+      {
+        "id": "crm-admin",
+        "name": "HubSpot and Salesforce administration",
+        "does": "Fields, workflows, deduplication and reports maintained.",
+        "returns": "A change log listing every merged or edited record."
+      },
+      {
+        "id": "marketing-ops",
+        "name": "SEO, paid ads and social moderation",
+        "does": "Pages updated, campaigns maintained, comments moderated.",
+        "returns": "A log of every ad edit, page update and removal."
+      },
+      {
+        "id": "catalog",
+        "name": "E-commerce catalog management",
+        "does": "Amazon and Shopify listings built and maintained.",
+        "returns": "Listings checked against your product sheet before they go live."
+      }
+    ],
+    "trust": [
+      {
+        "title": "Named team, backup cover",
+        "text": "You work with the same specialists, and a trained backup covers leave."
+      },
+      {
+        "title": "Your staff stop checking",
+        "text": "The reviewer fixes errors before delivery, so your team stops acting as QA."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is this a virtual assistant service?",
+        "a": "You get a named team instead of one VA, with a reviewer checking each item and backup cover for leave."
+      },
+      {
+        "q": "Can we try it on our own work first?",
+        "a": "Yes. We run a sample batch on your real documents before you commit."
+      }
+    ],
+    "paired": [
+      "front-office",
+      "finance-accounting"
+    ]
+  },
+  "front-office": {
+    "name": "Front office",
+    "short": "Support, technical help, sales and collections",
+    "title": "Outsourced customer support",
+    "description": "Daymark answers calls, chats and tickets, books qualified meetings and follows up overdue invoices for US and UK businesses, with every case reviewed.",
+    "h1": "Tickets resolved, confirmed by the customer.",
+    "lede": "Calls, chats and tickets handled by a named team you know.",
+    "returns": "Tickets closed when the customer confirms the fix, each linked to its thread.",
+    "sample": {
+      "title": "Example Outdoor Co.",
+      "subtitle": "Support queue",
+      "state": "1 with reviewer",
+      "columns": [
+        "Ticket",
+        "Issue",
+        "Resolution",
+        "Source",
+        "Status"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "<code>TKT-3108</code>",
+            "Order not delivered",
+            "Reshipped, customer confirmed receipt",
+            "<span class=\"cite\">chat 14:02</span>"
+          ],
+          "status": "ok",
+          "statusText": "Signed off"
+        },
+        {
+          "cells": [
+            "<code>TKT-3112</code>",
+            "Charged twice",
+            "Duplicate refunded, customer confirmed",
+            "<span class=\"cite\">order <code>#1185</code></span>"
+          ],
+          "status": "ok",
+          "statusText": "Signed off"
+        },
+        {
+          "cells": [
+            "<code>TKT-3115</code>",
+            "Login loop in app",
+            "Escalated to Tier 2 with logs",
+            "<span class=\"cite\">email thread</span>"
+          ],
+          "status": "wait",
+          "statusText": "With reviewer"
+        }
+      ],
+      "caption": "Sample queue for an example retailer."
+    },
+    "services": [
+      {
+        "id": "customer-support",
+        "name": "Customer support",
+        "does": "Calls, live chat, Zendesk and Freshdesk tickets.",
+        "returns": "Tickets closed only after the customer confirms the fix."
+      },
+      {
+        "id": "tech-support",
+        "name": "Technical support, Tier 1 and 2",
+        "does": "Troubleshooting, reproduction and escalation with logs.",
+        "returns": "Escalations your engineers can act on, with steps to reproduce."
+      },
+      {
+        "id": "sales",
+        "name": "Sales and lead generation",
+        "does": "Outbound calling and SDR appointment setting.",
+        "returns": "Meetings judged by who shows up qualified, with call notes."
+      },
+      {
+        "id": "retention",
+        "name": "Retention and churn prevention",
+        "does": "Cancelling customers called with your save terms.",
+        "returns": "A save or loss reason on every cancellation request."
+      },
+      {
+        "id": "collections",
+        "name": "Collections",
+        "does": "Overdue invoices followed up by phone and email.",
+        "returns": "A promised pay date or dispute reason on every invoice."
+      }
+    ],
+    "trust": [
+      {
+        "title": "Trained on your product",
+        "text": "Your named team learns your product and policies, with backup cover for leave."
+      },
+      {
+        "title": "Closed means resolved",
+        "text": "A reviewer checks closed tickets and call notes against the customer’s reply."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do you work in our helpdesk?",
+        "a": "Yes, in Zendesk, Freshdesk or your CRM, through access you grant and can revoke."
+      },
+      {
+        "q": "How do you judge a booked meeting?",
+        "a": "By whether the prospect attends and meets the qualification criteria you agree with us."
+      }
+    ],
+    "paired": [
+      "back-office",
+      "healthcare-rcm"
+    ]
+  },
+  "insurance": {
+    "name": "Insurance",
+    "short": "Policy checking, bordereaux, COIs and claims support",
+    "title": "Outsourced insurance policy checking",
+    "description": "Daymark checks policies against binders, reconciles bordereaux, issues COIs and supports claims for US and UK carriers, MGAs and agencies. Every item reviewed.",
+    "h1": "Policies that match what was bound.",
+    "lede": "Policy checking to claims support, signed off by credentialed insurance specialists.",
+    "returns": "Policies, COIs and bordereaux checked, each discrepancy cited to the binder or slip.",
+    "sample": {
+      "title": "Example Underwriting Agency",
+      "subtitle": "Policy check against binder",
+      "state": "1 mismatch",
+      "columns": [
+        "Policy",
+        "Item",
+        "Finding",
+        "Source",
+        "Status"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "<code>GL-20418</code>",
+            "Additional insured",
+            "<code>CG 20 10</code> attached as bound",
+            "<span class=\"cite\">binder p.2</span>"
+          ],
+          "status": "ok",
+          "statusText": "Signed off"
+        },
+        {
+          "cells": [
+            "<code>GL-20418</code>",
+            "Waiver of subrogation",
+            "<code>CG 24 04</code> missing from forms schedule",
+            "<span class=\"cite\">quote p.3</span>"
+          ],
+          "status": "bad",
+          "statusText": "Mismatch"
+        },
+        {
+          "cells": [
+            "<code>CP-20422</code>",
+            "Protective safeguards",
+            "<code>IL 04 15</code> symbol differs from binder",
+            "<span class=\"cite\">binder p.1</span>"
+          ],
+          "status": "wait",
+          "statusText": "With reviewer"
+        }
+      ],
+      "caption": "Sample policy check for an example agency."
+    },
+    "services": [
+      {
+        "id": "policy-checking",
+        "name": "Policy checking",
+        "does": "Issued policies compared with quote and binder.",
+        "returns": "A discrepancy list citing the binder page, with corrections drafted."
+      },
+      {
+        "id": "binder-compliance",
+        "name": "Binder compliance and pre-audit",
+        "does": "Bound risks tested against binding authority terms.",
+        "returns": "Exceptions tied to the authority clause."
+      },
+      {
+        "id": "bordereaux",
+        "name": "Bordereaux reconciliation",
+        "does": "Risk, premium and claims bordereaux reconciled.",
+        "returns": "Bordereaux mapped to Lloyd’s V5.2, with breaks resolved before submission."
+      },
+      {
+        "id": "coi",
+        "name": "Certificate of insurance issuance",
+        "does": "ACORD 25 certificates prepared from policy records.",
+        "returns": "COIs matched to policy forms and endorsements before release."
+      },
+      {
+        "id": "submissions",
+        "name": "Submission intake and loss runs",
+        "does": "Submissions cleared, loss runs analyzed for underwriters.",
+        "returns": "An underwriting-ready file, losses summarized by year."
+      },
+      {
+        "id": "endorsements",
+        "name": "Endorsements, renewals and cancellations",
+        "does": "Midterm changes and renewals processed and checked.",
+        "returns": "Endorsements checked against the request before release."
+      },
+      {
+        "id": "claims",
+        "name": "FNOL and claims support",
+        "does": "FNOL intake, desk adjusting and subrogation support.",
+        "returns": "Claim files with coverage notes and subrogation leads."
+      }
+    ],
+    "trust": [
+      {
+        "title": "Checked against the binder",
+        "text": "Every issued policy and endorsement is compared with the bound terms before release."
+      },
+      {
+        "title": "Agreements before data",
+        "text": "We sign an NDA and DPA before any policy or claims data moves, and files stay US- or UK-hosted."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do you work with London market coverholders?",
+        "a": "Yes. We reconcile bordereaux to Lloyd’s V5.2 and prepare them for DA SATS submission."
+      },
+      {
+        "q": "Who signs our certificates?",
+        "a": "Your team keeps signing authority. Our specialists prepare each ACORD 25 against the policy and hand it over for release."
+      }
+    ],
+    "paired": [
+      "finance-accounting",
+      "legal"
+    ]
+  }
+}

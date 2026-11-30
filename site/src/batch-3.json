@@ -1,0 +1,116 @@
+{
+ "logistics": {
+  "name": "Logistics and freight",
+  "short": "Dispatch, carrier onboarding, tracking and freight audit",
+  "title": "Outsourced freight audit and dispatch support",
+  "description": "Daymark runs freight dispatch, carrier onboarding, track and trace and freight audit for US trucking and brokerage. Specialists check every load and invoice.",
+  "h1": "Freight bills tied to the BOL.",
+  "lede": "Dispatch, tracking and freight audit, checked before your shippers see it.",
+  "returns": "Audited freight bills, each line tied to its BOL and rate confirmation.",
+  "sample": {
+   "title": "Example Haulage Co",
+   "subtitle": "Freight audit",
+   "state": "1 with reviewer",
+   "columns": ["Load", "Invoice line", "Finding", "Source", "Status"],
+   "rows": [
+    {"cells": ["<code>LD-2041</code>", "Linehaul <code>$1,800.00</code>", "Matches rate confirmation", "<span class=\"cite\">RC p.1</span>"], "status": "ok", "statusText": "Signed off"},
+    {"cells": ["<code>LD-2047</code>", "Detention <code>$150.00</code>", "Out time checked against BOL", "<span class=\"cite\">BOL line 6</span>"], "status": "wait", "statusText": "With reviewer"},
+    {"cells": ["<code>LD-2052</code>", "Lumper <code>$75.00</code>", "No receipt, disputed with carrier", "<span class=\"cite\">BOL p.2</span>"], "status": "bad", "statusText": "Mismatch"}
+   ],
+   "caption": "Sample audit for an example carrier."
+  },
+  "services": [
+   {"id": "dispatch", "name": "Freight dispatch", "does": "Loads booked and drivers dispatched for your fleet.", "returns": "A dispatch log with the rate confirmation on every load."},
+   {"id": "carrier-onboarding", "name": "Carrier onboarding", "does": "Authority, insurance and W-9 checked before first load.", "returns": "A carrier packet checked against FMCSA records and the COI."},
+   {"id": "track-and-trace", "name": "Track and trace", "does": "Shipments monitored from pickup to proof of delivery.", "returns": "Check calls made by a named person, logged against each load."},
+   {"id": "detention", "name": "Detention and layover tracking", "does": "In and out times recorded at every stop.", "returns": "Detention and layover claims backed by timestamps and BOL notes."},
+   {"id": "freight-audit", "name": "Freight audit", "does": "Carrier invoices checked line by line.", "returns": "Each invoice line tied to the BOL and rate confirmation."},
+   {"id": "bol-reconciliation", "name": "BOL reconciliation", "does": "BOLs, PODs and invoices matched for every load.", "returns": "Matched loads, with each discrepancy already disputed with the carrier."}
+  ],
+  "trust": [
+   {"title": "Carriers checked first", "text": "Authority, insurance and safety records are checked before a carrier is offered a load."},
+   {"title": "Named dispatchers", "text": "Your shippers and drivers deal with named people, with backup cover when one is out."}
+  ],
+  "faqs": [
+   {"q": "Do you work in our TMS?", "a": "Usually, yes, through logins you create and can revoke. We confirm the TMS and load boards on the scoping call."},
+   {"q": "Can we start with freight audit only?", "a": "Yes. Send a sample batch of recent invoices with their BOLs and rate confirmations, and review the result before you commit."}
+  ],
+  "paired": ["finance-accounting", "back-office"]
+ },
+ "engineering-it": {
+  "name": "Engineering and IT",
+  "short": "Software, cloud, QA, security and ERP support",
+  "title": "Outsourced software engineering and IT support",
+  "description": "Daymark provides software engineering, cloud and DevOps, QA, security operations and ERP support for US and UK SMBs. Every change is reviewed before merge.",
+  "h1": "Changes reviewed before they merge.",
+  "lede": "Named engineers you meet first, working with credentials you control.",
+  "returns": "Reviewed pull requests, each change linked to its ticket.",
+  "sample": {
+   "title": "Example Ledger Software",
+   "subtitle": "Pull request queue",
+   "state": "1 with reviewer",
+   "columns": ["PR", "Change", "Tests", "Ticket", "Status"],
+   "rows": [
+    {"cells": ["<code>PR-118</code>", "Fix invoice rounding", "Unit tests pass", "<span class=\"cite\">TKT-204</span>"], "status": "ok", "statusText": "Approved"},
+    {"cells": ["<code>PR-121</code>", "Upgrade Node runtime", "Regression suite pass", "<span class=\"cite\">TKT-211</span>"], "status": "ok", "statusText": "Approved"},
+    {"cells": ["<code>PR-124</code>", "Add SSO login", "Security review open", "<span class=\"cite\">TKT-219</span>"], "status": "wait", "statusText": "With reviewer"}
+   ],
+   "caption": "Sample review queue for an example software company."
+  },
+  "services": [
+   {"id": "software", "name": "Software and product engineering", "does": "Full-stack and mobile features built to spec.", "returns": "Pull requests reviewed by a second engineer before merge."},
+   {"id": "modernization", "name": "Legacy modernization", "does": "Older codebases migrated in small, reversible steps.", "returns": "A migration plan, then one tested module shipped at a time."},
+   {"id": "cloud-devops", "name": "Cloud, DevOps and infrastructure", "does": "AWS and Azure managed, monitored and patched.", "returns": "Infrastructure changes as reviewed code, alerts routed to named owners."},
+   {"id": "qa-testing", "name": "QA and testing", "does": "Manual, automated and security testing per release.", "returns": "Test reports with each defect reproduced and linked to its ticket."},
+   {"id": "security-operations", "name": "Security operations support", "does": "Alerts triaged and escalated by agreed rules.", "returns": "An escalation log showing who was told, when and why."},
+   {"id": "compliance-readiness", "name": "SOC 2 and ISO 27001 readiness", "does": "Controls mapped and evidence gathered for your audit.", "returns": "An evidence folder with each control tied to its proof."},
+   {"id": "erp", "name": "ERP and enterprise systems", "does": "SAP, Oracle, Dynamics and ServiceNow configured and supported.", "returns": "Configuration changes documented and tested before production."}
+  ],
+  "trust": [
+   {"title": "Engineers you meet", "text": "You meet the named engineers before they start, with backup cover agreed up front."},
+   {"title": "Your keys, least access", "text": "Engineers use credentials you issue, scoped to the task and revocable by you at any time."}
+  ],
+  "faqs": [
+   {"q": "Who holds production access?", "a": "You do. We work with scoped credentials you issue, and production changes follow the approval path you set."},
+   {"q": "How do security escalations work?", "a": "Before monitoring starts, we agree in writing which alerts escalate, to whom, and in what order."}
+  ],
+  "paired": ["ai-data-operations", "back-office"]
+ },
+ "ai-data-operations": {
+  "name": "AI data operations",
+  "short": "Annotation, RLHF, model evaluation and trust and safety",
+  "title": "Outsourced data annotation and RLHF services",
+  "description": "Daymark labels text, image, medical and legal datasets, grades model outputs and reviews AI exceptions. Credentialed annotators, every disagreement adjudicated.",
+  "h1": "Labels with the guideline line cited.",
+  "lede": "Domain-credentialed annotators, with every disagreement settled by a reviewer.",
+  "returns": "Labeled datasets, each disputed label settled with the guideline line cited.",
+  "sample": {
+   "title": "Example Clinical Models Inc",
+   "subtitle": "Adjudication queue",
+   "state": "1 with reviewer",
+   "columns": ["Item", "Annotator labels", "Decision", "Guideline", "Status"],
+   "rows": [
+    {"cells": ["<code>TXT-0311</code>", "Symptom / Diagnosis", "Symptom", "<span class=\"cite\">Guide §2.4</span>"], "status": "ok", "statusText": "Signed off"},
+    {"cells": ["<code>TXT-0318</code>", "Negated / Present", "Negated", "<span class=\"cite\">Guide §3.1</span>"], "status": "ok", "statusText": "Signed off"},
+    {"cells": ["<code>TXT-0326</code>", "Medication / Dose", "Sent to clinical reviewer", "<span class=\"cite\">Guide §2.7</span>"], "status": "wait", "statusText": "With reviewer"}
+   ],
+   "caption": "Sample adjudication queue for an example model team."
+  },
+  "services": [
+   {"id": "annotation", "name": "Data annotation and labeling", "does": "Text, image and video labeled to your guideline.", "returns": "Labeled data with every disagreement adjudicated and cited."},
+   {"id": "domain-datasets", "name": "Medical and legal datasets", "does": "Specialist data labeled by credentialed domain annotators.", "returns": "Clinical or legal labels, each traceable to the source passage."},
+   {"id": "rlhf", "name": "RLHF and model evaluation", "does": "Domain experts rank and grade model outputs.", "returns": "Graded responses with a written rationale for each score."},
+   {"id": "exceptions", "name": "AI workflow exception handling", "does": "Edge cases your model flags, decided by people.", "returns": "A decision on each flagged item, with the reason recorded."},
+   {"id": "trust-safety", "name": "Content moderation and trust and safety", "does": "User content reviewed against your policy.", "returns": "A decision log with the policy clause behind each action."}
+  ],
+  "trust": [
+   {"title": "Named annotators", "text": "Your data is labeled by the named team on your agreement, under NDA and DPA."},
+   {"title": "Small batches welcome", "text": "Niche and small datasets get the same reviewer adjudication as large ones."}
+  ],
+  "faqs": [
+   {"q": "Do you take small or niche projects?", "a": "Yes. A small batch in a narrow domain is a normal place to start, beginning with a sample on your real data."},
+   {"q": "Is the labeling automated?", "a": "Software can draft a first pass. A credentialed annotator decides each label, and a reviewer settles any disagreement."}
+  ],
+  "paired": ["engineering-it", "legal"]
+ }
+}

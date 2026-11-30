@@ -1,0 +1,541 @@
+<title>Daymark Identity System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an inspection dossier. One column, the Meridian horizon line used as the section rule, every spec carries a mono reference tag. */
+:root{
+  --ink:#13283B; --slate7:#3B4B5C; --slate5:#5E6E80; --hair:#C9D2DB; --paper:#F2F4F6; --white:#FFFFFF;
+  --signal:#C2410C; --signal-l:#FF8A4C; --night:#0E1924; --night-s:#152534; --mist:#E7ECF1; --slate4:#9AAABA;
+  --bg:var(--paper); --surface:var(--white); --fg:var(--ink); --fg2:var(--slate7); --muted:var(--slate5); --line:var(--hair);
+  --mark:var(--ink); --mark-accent:var(--signal);
+  --ok:#1E7148; --warn:#8F5600; --err:#B3261E; --info:#1F5C94;
+  --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,0,0,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:var(--night); --surface:var(--night-s); --fg:var(--mist); --fg2:#C3CDD7; --muted:var(--slate4); --line:#2A3B4C;
+  --mark:var(--mist); --mark-accent:var(--signal-l); --ok:#5FC48E; --warn:#E3A93C; --err:#F2837B; --info:#7DB3E8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:var(--night); --surface:var(--night-s); --fg:var(--mist); --fg2:#C3CDD7; --muted:var(--slate4); --line:#2A3B4C;
+  --mark:var(--mist); --mark-accent:var(--signal-l); --ok:#5FC48E; --warn:#E3A93C; --err:#F2837B; --info:#7DB3E8; color-scheme:dark}
+/* forced local themes for mockups */
+.t-light{--bg:var(--paper); --surface:var(--white); --fg:var(--ink); --fg2:var(--slate7); --muted:var(--slate5); --line:var(--hair); --mark:var(--ink); --mark-accent:var(--signal); --ok:#1E7148; --warn:#8F5600; --err:#B3261E; --info:#1F5C94; color-scheme:light}
+.t-dark{--bg:var(--night); --surface:var(--night-s); --fg:var(--mist); --fg2:#C3CDD7; --muted:var(--slate4); --line:#2A3B4C; --mark:var(--mist); --mark-accent:var(--signal-l); --ok:#5FC48E; --warn:#E3A93C; --err:#F2837B; --info:#7DB3E8; color-scheme:dark}
+.t-ink{--bg:var(--ink); --surface:var(--ink); --fg:var(--mist); --fg2:#C3CDD7; --muted:var(--slate4); --line:#2E4458; --mark:var(--mist); --mark-accent:var(--signal-l)}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:48px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:88px}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,48px);line-height:1.1;letter-spacing:-.015em}
+h2{font-size:clamp(26px,3.6vw,32px);line-height:1.2}
+h3{font-size:19px;line-height:1.3}
+p{margin:0;max-width:65ch;color:var(--fg2)}
+ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--fg2)}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ref{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.sec{display:grid;gap:28px}
+.sec-head{display:grid;gap:10px;position:relative;padding-top:22px;border-top:2px solid var(--mark)}
+.sec-head .tag{color:var(--fg)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:24px;display:grid;gap:14px;align-content:start;min-width:0;color:var(--fg)}
+.panel.tight{padding:16px}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Mark */
+.sun{fill:var(--mark-accent)} .hz,.rf{stroke:var(--mark);fill:none} .wmf{fill:var(--mark)}
+.hz{stroke-width:2.5} .rf{stroke-width:2}
+.s-hz,.s-bar{stroke:var(--mark);stroke-width:2;fill:none}
+
+/* Header */
+header{display:grid;gap:28px}
+.masthead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero-lock{display:flex;align-items:center;gap:20px}
+.hero-lock .g{width:84px;height:84px;flex:none}
+.hero-lock .w{height:26px;width:auto}
+.lede{font-size:19px;color:var(--fg);max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px 32px}
+.meta div{display:grid;gap:2px}
+.meta b{font-weight:500;font-size:14px}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;border:1px solid var(--line);padding:5px 10px;border-radius:2px;width:max-content;max-width:100%;color:var(--fg);background:var(--surface)}
+.status i{width:8px;height:8px;background:var(--mark-accent);display:block;border-radius:50%}
+
+/* Construction */
+.construct svg{width:100%;height:auto;max-width:420px;justify-self:center}
+.cg{stroke:var(--line);stroke-width:.15;fill:none}
+.cd{stroke:var(--mark-accent);stroke-width:.25;fill:none;stroke-dasharray:.8 .6}
+.ct{font-family:var(--mono);font-size:1.7px;fill:var(--muted)}
+.specs{display:grid;gap:0;font-size:14px}
+.specs div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.specs div:last-child{border-bottom:0}
+.specs span:first-child{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+
+.variants{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.var{border:1px solid var(--line);border-radius:2px;display:grid;grid-template-rows:140px auto}
+.var .stage{display:grid;place-items:center;background:var(--bg);padding:16px}
+.var .stage.lk svg{width:min(100%,190px);height:auto}
+.var .stage .g{width:64px;height:64px}
+.var .lbl{padding:10px 12px;border-top:1px solid var(--line);display:grid;gap:2px;background:var(--surface)}
+.var .lbl b{font-weight:500;font-size:14px}
+.var.mono{--mark-accent:var(--mark)}
+.sizes{display:flex;flex-wrap:wrap;gap:20px;align-items:end}
+.sz{display:grid;gap:6px;justify-items:center}
+.sz .box{display:grid;place-items:center;border:1px dashed var(--line);padding:8px}
+.donts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dont{border:1px solid var(--line);border-radius:2px;background:var(--surface);display:grid;grid-template-rows:110px auto}
+.dont .stage{display:grid;place-items:center;position:relative}
+.dont .stage::after{content:"";position:absolute;inset:14px;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--err) 50%,transparent calc(50% + 1px));opacity:.7;pointer-events:none}
+.dont .lbl{padding:10px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--fg2)}
+
+/* Color */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:2px;background:var(--surface);overflow:hidden;display:grid;grid-template-rows:84px auto}
+.sw .d{padding:10px 12px;display:grid;gap:2px}
+.sw b{font-weight:500;font-size:14px}
+.proportion{display:flex;height:28px;border-radius:2px;overflow:hidden;border:1px solid var(--line)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--fg)}
+th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:1px;vertical-align:-1px;margin-right:8px;border:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px}
+.pill svg{width:16px;height:16px}
+
+/* Type */
+.trow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:16px}
+.trow:last-child{border-bottom:0;padding-bottom:0}
+.cite{font-family:var(--mono);color:var(--fg);text-decoration:underline;text-decoration-color:var(--mark-accent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.figs{font-family:var(--mono);font-variant-numeric:tabular-nums;display:grid;gap:4px;font-size:14px}
+.figs span{display:flex;justify-content:space-between;gap:24px;max-width:420px}
+
+/* Icons */
+.icons{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.ic{background:var(--surface);display:grid;justify-items:center;gap:8px;padding:18px 6px 12px;color:var(--fg)}
+.ic svg{width:24px;height:24px}
+.ic span{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center}
+.icn{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter}
+.chart svg{width:100%;height:auto}
+.do-no{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+
+/* Motion */
+.tokens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tok{border:1px solid var(--line);border-radius:2px;padding:14px;background:var(--surface);display:grid;gap:10px}
+.track{height:4px;background:var(--line);position:relative;border-radius:2px}
+.track i{position:absolute;left:0;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--mark-accent)}
+.tok.run .track i{animation:slide var(--d) var(--ease) forwards}
+@keyframes slide{to{left:calc(100% - 12px)}}
+.btn{font:500 14px/1 var(--sans);padding:10px 14px;border-radius:2px;border:1px solid var(--mark);background:var(--mark);color:var(--bg);cursor:pointer;width:max-content}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--mark-accent);outline-offset:2px}
+
+/* Logo build */
+.build .hzp{stroke-dasharray:1;stroke-dashoffset:0}
+.build .rfl,.build .rfr{stroke-dasharray:1;stroke-dashoffset:0}
+.build .sunp{transform:translateY(0)}
+.build.play .hzp{animation:draw .4s var(--ease) both}
+.build.play .sunp{animation:rise .5s var(--ease) .3s both}
+.build.play .rfl,.build.play .rfr{animation:draw .5s var(--ease) .7s both}
+.build.play .wmg{animation:fade .4s var(--ease) 1s both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rise{from{transform:translateY(14px)}to{transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.verify-demo{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:14px;flex-wrap:wrap}
+.verify-demo svg{width:22px;height:22px;color:var(--ok)}
+.verify-demo .chk{stroke-dasharray:1;stroke-dashoffset:0}
+.verify-demo.play .chk{animation:draw .4s var(--ease) both}
+.verify-demo .amt{background-image:linear-gradient(var(--mark-accent),var(--mark-accent));background-size:100% 1.5px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:3px}
+.verify-demo.play .amt{animation:sweep .4s var(--ease) .2s both}
+@keyframes sweep{from{background-size:0 1.5px}to{background-size:100% 1.5px}}
+
+/* Mockups */
+.mock{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg);color:var(--fg);min-width:0}
+.mock-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.mock-bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.mock-bar span{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:8px}
+.site{display:grid;gap:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.nav .links{display:flex;gap:20px;font-size:14px;color:var(--fg2);flex-wrap:wrap}
+.site-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;padding:48px 28px 0;align-items:end}
+.site-hero h3{font-size:clamp(28px,3.8vw,40px);line-height:1.12;letter-spacing:-.015em}
+.site-hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.proofcard{background:var(--surface);border:1px solid var(--line);border-bottom:0;padding:18px;display:grid;gap:10px;font-size:13px}
+.proofcard .row{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.horizon{height:0;border-top:2.5px solid var(--mark)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:20px 28px 28px;font-size:14px;color:var(--fg2)}
+.facts b{display:block;color:var(--fg);font-weight:500}
+.app{display:grid;grid-template-columns:180px minmax(0,1fr)}
+.side{border-right:1px solid var(--line);padding:16px;display:grid;gap:4px;align-content:start;background:var(--surface);font-size:13px}
+.side a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:2px;color:var(--fg2);text-decoration:none}
+.side a.on{background:var(--bg);color:var(--fg);font-weight:500}
+.side svg{width:16px;height:16px}
+.main{padding:18px;display:grid;gap:14px;min-width:0}
+.main .tbl td,.main .tbl th{padding:9px 12px;font-size:13px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500}
+.st svg{width:15px;height:15px}
+.st.ok{color:var(--ok)} .st.warn{color:var(--warn)} .st.err{color:var(--err)}
+.paper-mocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.paper-mocks figure{margin:0;display:grid;gap:8px}
+.paper-mocks .art{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#fff}
+.paper-mocks .art svg{display:block;width:100%;height:auto}
+.endcard{aspect-ratio:16/9;max-width:100%;background:var(--night);display:grid;place-items:center;border-radius:2px;position:relative;--mark:var(--mist);--mark-accent:var(--signal-l)}
+.endcard .inner{display:grid;justify-items:center;gap:14px}
+.endcard .g{width:clamp(64px,12vw,120px);height:auto}
+.endcard .w{height:clamp(14px,2.4vw,24px);width:auto}
+.endcard p{color:var(--slate4);font-size:clamp(12px,1.6vw,16px)}
+.endcard .btn{position:absolute;right:12px;bottom:12px;background:transparent;color:var(--mist);border-color:#2E4458;font-size:12px;padding:7px 10px}
+
+.history{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.history .panel{gap:8px}
+.history svg{width:40px;height:40px}
+.files{font-family:var(--mono);font-size:13px;color:var(--fg2);display:grid;gap:4px}
+
+@media (max-width:860px){
+  .variants,.donts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .icons{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid3,.history,.tokens{grid-template-columns:1fr}
+  .site-hero{grid-template-columns:1fr;padding-top:32px}
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+}
+@media (max-width:640px){
+  .grid2,.do-no,.paper-mocks{grid-template-columns:1fr}
+  .masthead{grid-template-columns:1fr}
+  .trow{grid-template-columns:1fr;gap:4px}
+  .facts{grid-template-columns:1fr}
+  .hero-lock .g{width:60px;height:60px}
+  .hero-lock .w{height:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mer" viewBox="0 0 48 48"><path class="sun" d="M11 25a13 13 0 0 1 26 0z"/><path class="hz" d="M5 25h38"/><path class="rf" d="M11.35 28a13 13 0 0 0 25.3 0"/></symbol>
+    <symbol id="mer-s" viewBox="0 0 24 24"><path class="sun" d="M3.5 13a8.5 8.5 0 0 1 17 0z"/><path class="s-hz" d="M1.5 15h21"/><path class="s-bar" d="M7 19h10"/></symbol>
+    <symbol id="wm" viewBox="0 0 116.51 18.00"><path class="wmf" d="M2.7282973674785103 16.0V1.9999999999999982H7.670077873164399Q9.466450601047637 1.9999999999999982 10.798687167017372 2.7764885582691603Q12.130923732987107 3.5529771165383224 12.858622990911535 5.107418377283309Q13.58632224883596 6.661859638028295 13.58632224883596 9.0Q13.58632224883596 11.338140361971703 12.858622990911535 12.89258162271669Q12.130923732987107 14.447022883461676 10.798687167017372 15.223511441730839Q9.466450601047637 16.0 7.670077873164399 16.0ZM4.995497739075931 13.993324257924426H7.670077873164399Q8.722063037249285 13.993324257924426 9.510374927247494 13.548914868373924Q10.298686817245702 13.104505478823423 10.735885663838648 12.243064727345988Q11.173084510431591 11.381623975868553 11.173084510431591 10.117572948379298V7.882427051620702Q11.173084510431591 6.6098115150429795 10.735885663838648 5.746906619358882Q10.298686817245702 4.884001723674784 9.510374927247494 4.445338732875178Q8.722063037249285 4.006675742075572 7.670077873164399 4.006675742075572H4.995497739075931ZM30.686199548934457 16.0H28.32164093279907L27.088919653250358 12.21077520594556H21.852420140132523L20.619698860583814 16.0H18.323876673307666L23.09795635409205 1.9999999999999982H25.937813395415475ZM26.530684069439474 10.255486518400787 25.151043998477796 6.105954932619985 24.506502255327725 4.078340459348137H24.406215722376434L23.77023848831483 6.105954932619985L22.390598417353154 10.255486518400787ZM41.64268445558739 16.0H39.3669195749015V10.489876908354226L34.56173050232808 1.9999999999999982H37.121005607539395L40.54334230614255 8.24251348719556H40.59494971682486L43.965899360897204 1.9999999999999982H46.48235192066619L41.64268445558739 10.446834006760387ZM51.648068141117484 16.0V1.9999999999999982H54.31414742456125L56.62769604002508 6.363203600689468L58.07723797904728 9.121886332602077H58.151830984733174L59.6043012121687 6.363203600689468L61.90928531854406 1.9999999999999982H64.53795792106914V16.0H62.370823726271496V7.589314195693051V5.3196899064290815H62.28766621149714L61.17280119537966 7.537927141162248L58.08873077654907 13.147171326558023L55.03035388498389 7.546491650250715L53.898359850689474 5.259738342809813H53.81520233591512V7.589314195693051V16.0ZM82.27359209907772 16.0H79.90903348294233L78.67631220339362 12.21077520594556H73.43981269027579L72.20709141072707 16.0H69.91126922345093L74.68534890423531 1.9999999999999982H77.52520594555874ZM78.11807661958274 10.255486518400787 76.73843654862107 6.105954932619985 76.093894805471 4.078340459348137H75.99360827251971L75.3576310384581 6.105954932619985L73.97799096749642 10.255486518400787ZM89.9181338422278 10.359646422815185V16.0H87.65093347063038V1.9999999999999982H93.68078368441083Q94.93853742277042 1.9999999999999982 95.84100604125628 2.5041405970182655Q96.74347465974213 3.008281194036533 97.23623263733435 3.9421897385386817Q97.72899061492659 4.876098283040831 97.72899061492659 6.185459432082736Q97.72899061492659 7.658427678411533 97.0454678685754 8.69126878973406Q96.36194512222423 9.72410990105659 95.03230631044056 10.113542879208453L98.04449165584708 16.0H95.50527385722602L92.72499132566261 10.359646422815185ZM89.9181338422278 8.435907839362464H93.51805801172995Q94.0943040383238 8.435907839362464 94.50141692503135 8.235224595384132Q94.9085298117389 8.034541351405801 95.1292703623075 7.6432035167442685Q95.35001091287609 7.251865682082736 95.35001091287609 6.695676962079155V5.72121309209348Q95.35001091287609 5.156459863001432 95.1292703623075 4.769404282884133Q94.9085298117389 4.3823487027668335 94.50141692503135 4.181665458788502Q94.0943040383238 3.9809822148101706 93.51805801172995 3.9809822148101706H89.9181338422278ZM112.43275919479764 16.0 108.18199599301576 9.454359693991762 106.26483871328797 11.660663418920128V16.0H103.99763834169055V1.9999999999999982H106.26483871328797V6.560407665875715V9.107244890535458H106.35070416032414L108.34787031026147 6.560407665875715L112.11747851002866 1.9999999999999982H114.77433221592945L109.77354522967408 7.894360561425501L115.1610572618195 16.0Z"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<header>
+  <div class="masthead">
+    <div class="hero-lock" aria-label="Daymark">
+      <svg class="g"><use href="#mer"/></svg>
+      <svg class="w" viewBox="0 0 116.51 18.00" style="aspect-ratio:116.51/18"><use href="#wm"/></svg>
+    </div>
+    <span class="status"><i></i>v1.0 · Ready for sign-off</span>
+  </div>
+  <div style="display:grid;gap:14px">
+    <span class="tag">Identity system · Meridian · 28 Nov 2026</span>
+    <h1>Daymark Identity System</h1>
+    <p class="lede">The sun is the finished outcome the client sees. The reflection below the line is the record that backs it up. The horizon between them is the fixed reference everything is measured against. Every element of this system comes back to that line.</p>
+  </div>
+  <div class="meta">
+    <div><span class="tag">Voice</span><b>Clinical, calm, no hype</b></div>
+    <div><span class="tag">Audience</span><b>Mid-market firms, US and UK</b></div>
+    <div><span class="tag">Contexts</span><b>Web · Product · Print · Motion</b></div>
+    <div><span class="tag">Source files</span><b>~/daymark-identity/identity/</b></div>
+  </div>
+</header>
+
+<!-- 1 LOGO -->
+<section class="sec">
+  <div class="sec-head"><span class="tag">1 · Logo system</span><h2>Meridian</h2>
+    <p>The mark is built from one circle and one line, with no rays, gradients or outlines. The wordmark is IBM Plex Sans Medium, tracked wide and converted to outlines so it never depends on a font being installed.</p></div>
+
+  <div class="grid2">
+    <div class="panel construct">
+      <div class="cap"><h3>Construction</h3><span class="ref">48-unit grid</span></div>
+      <svg viewBox="0 0 48 48" role="img" aria-label="Construction drawing of the Meridian mark">
+        <g class="cg"><path d="M0 0v48M0 0h48"/><path d="M4 0v48M0 4h48"/><path d="M8 0v48M0 8h48"/><path d="M12 0v48M0 12h48"/><path d="M16 0v48M0 16h48"/><path d="M20 0v48M0 20h48"/><path d="M24 0v48M0 24h48"/><path d="M28 0v48M0 28h48"/><path d="M32 0v48M0 32h48"/><path d="M36 0v48M0 36h48"/><path d="M40 0v48M0 40h48"/><path d="M44 0v48M0 44h48"/><path d="M48 0v48M0 48h48"/></g>
+        <circle class="cd" cx="24" cy="25" r="13"/>
+        <path class="cd" d="M24 25V12"/>
+        <path class="cd" d="M43 25v3"/>
+        <use href="#mer"/>
+        <text class="ct" x="25" y="18">r = 13</text>
+        <text class="ct" x="38.5" y="31">gap 3</text>
+        <text class="ct" x="1" y="23.5">overhang 6</text>
+      </svg>
+    </div>
+    <div class="panel">
+      <div class="cap"><h3>Specification</h3><span class="ref">logo/README.md</span></div>
+      <div class="specs">
+        <div><span>Sun</span><span>Upper half of a circle, centre (24, 25), r = 13. Signal, solid.</span></div>
+        <div><span>Horizon</span><span>y = 25, from x 5 to 43, stroke 2.5. Overhang = 0.46r each side.</span></div>
+        <div><span>Reflection</span><span>Lower arc, r = 13, stroke 2.0. Starts 3 units below the line and never touches it.</span></div>
+        <div><span>Wordmark</span><span>Plex Sans 500, +160 tracking, outlined. Cap height = 14 units in the horizontal lockup.</span></div>
+        <div><span>Clear space</span><span>r (13/48 of glyph height) on every side.</span></div>
+        <div><span>Minimum</span><span>Horizontal lockup 96px or 25 mm. Glyph 16px, using the small master below 32px.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="variants">
+    <div class="var"><div class="stage lk"><svg viewBox="0 0 170.51 48"><use href="#mer" width="48" height="48"/><use href="#wm" x="53" y="16" width="116.51" height="18"/></svg></div><div class="lbl"><b>Horizontal</b><span class="ref">lockup-horizontal.svg</span></div></div>
+    <div class="var"><div class="stage lk"><svg viewBox="0 0 122.51 90" style="width:min(100%,130px)"><use href="#mer" x="25.26" width="72" height="72"/><use href="#wm" x="3.00" y="70" width="116.51" height="18"/></svg></div><div class="lbl"><b>Stacked</b><span class="ref">lockup-stacked.svg</span></div></div>
+    <div class="var t-ink"><div class="stage lk"><svg viewBox="0 0 170.51 48"><use href="#mer" width="48" height="48"/><use href="#wm" x="53" y="16" width="116.51" height="18"/></svg></div><div class="lbl"><b>Reversed</b><span class="ref">Mist + Signal Light</span></div></div>
+    <div class="var mono"><div class="stage lk"><svg viewBox="0 0 170.51 48"><use href="#mer" width="48" height="48"/><use href="#wm" x="53" y="16" width="116.51" height="18"/></svg></div><div class="lbl"><b>One color</b><span class="ref">fax, emboss, foil</span></div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <div class="cap"><h3>Optical masters</h3><span class="ref">actual pixel sizes</span></div>
+      <p style="font-size:14px">At 16–24px the reflection arc closes into a bowl, so the small master turns it into one bar, like light on water. The mark still shows what sits above the line and what sits below it.</p>
+      <div class="sizes">
+        <div class="sz"><div class="box"><svg width="16" height="16"><use href="#mer-s"/></svg></div><span class="ref">16 small</span></div>
+        <div class="sz"><div class="box"><svg width="24" height="24"><use href="#mer-s"/></svg></div><span class="ref">24 small</span></div>
+        <div class="sz"><div class="box"><svg width="32" height="32"><use href="#mer"/></svg></div><span class="ref">32 display</span></div>
+        <div class="sz"><div class="box"><svg width="48" height="48"><use href="#mer"/></svg></div><span class="ref">48 display</span></div>
+        <div class="sz"><div class="box t-ink" style="background:var(--bg);border-radius:10px;border-style:solid"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5.5 12a6.5 6.5 0 0 1 13 0z" fill="#FF8A4C"/><path d="M3.5 13.75h17M8 17.25h8" stroke="#E7ECF1" stroke-width="1.75"/></svg></div><span class="ref">app icon</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="cap"><h3>Color application</h3><span class="ref">ground decides the sun</span></div>
+      <ul style="font-size:14px">
+        <li>On Paper or White, the sun is Signal <span class="ref">#C2410C</span> and the lines are Chart Ink.</li>
+        <li>On Ink or Night, the sun switches to Signal Light <span class="ref">#FF8A4C</span>. Signal on Ink is only 2.91:1 and is not allowed.</li>
+        <li>Where only one color is available, the whole mark goes Chart Ink or white. The sun is never outlined to fake a second color.</li>
+        <li>On photography, place the mark on an Ink or Paper plate with clear space all round.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="donts">
+    <div class="dont"><div class="stage"><svg width="60" height="60" viewBox="0 0 48 48"><path d="M11 25a13 13 0 0 1 26 0z" fill="var(--mark-accent)"/><path d="M5 25h38" stroke="var(--mark)" stroke-width="2.5"/><path d="M11 25a13 13 0 0 0 26 0" fill="none" stroke="var(--mark-accent)" stroke-width="2"/></svg></div><div class="lbl">Don't color the reflection or join it to the line.</div></div>
+    <div class="dont"><div class="stage"><svg width="60" height="60" viewBox="0 0 48 48"><g stroke="var(--mark-accent)" stroke-width="2"><path d="M24 4v5M10 10l3.5 3.5M38 10l-3.5 3.5M3 18h5M40 18h5"/></g><use href="#mer" width="48" height="48"/></svg></div><div class="lbl">Don't add rays, glows or effects.</div></div>
+    <div class="dont"><div class="stage"><svg width="60" height="60" viewBox="0 0 48 48"><g transform="rotate(-18 24 25)"><use href="#mer" width="48" height="48"/></g></svg></div><div class="lbl">Don't rotate, skew or stretch the mark.</div></div>
+    <div class="dont"><div class="stage"><svg width="16" height="16"><use href="#mer"/></svg></div><div class="lbl">Don't use the display master below 32px.</div></div>
+  </div>
+</section>
+
+<!-- 2 COLOR -->
+<section class="sec">
+  <div class="sec-head"><span class="tag">2 · Color</span><h2>Chart ink, survey slate, one sun</h2>
+    <p>The neutrals carry about 85% of any surface. Signal is the sun and nothing else: the logo, verified marks and the citation underline. It is never a button, a headline or a background.</p></div>
+  <div class="proportion" aria-label="Approximate surface proportions">
+    <span style="flex:52;background:#F2F4F6"></span><span style="flex:22;background:#FFFFFF"></span><span style="flex:14;background:#13283B"></span><span style="flex:7;background:#5E6E80"></span><span style="flex:3;background:#C9D2DB"></span><span style="flex:2;background:#C2410C"></span>
+  </div>
+  <div class="swatches">
+    <div class="sw"><div style="background:#13283B"></div><div class="d"><b>Chart Ink</b><span class="ref">#13283B · primary</span></div></div><div class="sw"><div style="background:#3B4B5C"></div><div class="d"><b>Slate 700</b><span class="ref">#3B4B5C · body text</span></div></div><div class="sw"><div style="background:#5E6E80"></div><div class="d"><b>Slate 500</b><span class="ref">#5E6E80 · secondary</span></div></div><div class="sw"><div style="background:#C9D2DB"></div><div class="d"><b>Hairline</b><span class="ref">#C9D2DB · rules only</span></div></div><div class="sw"><div style="background:#F2F4F6"></div><div class="d"><b>Survey Paper</b><span class="ref">#F2F4F6 · ground</span></div></div><div class="sw"><div style="background:#FFFFFF"></div><div class="d"><b>White</b><span class="ref">#FFFFFF · cards, print</span></div></div><div class="sw"><div style="background:#C2410C"></div><div class="d"><b>Signal</b><span class="ref">#C2410C · the sun</span></div></div><div class="sw"><div style="background:#FF8A4C"></div><div class="d"><b>Signal Light</b><span class="ref">#FF8A4C · sun on dark</span></div></div><div class="sw"><div style="background:#0E1924"></div><div class="d"><b>Night</b><span class="ref">#0E1924 · dark ground</span></div></div><div class="sw"><div style="background:#152534"></div><div class="d"><b>Night Surface</b><span class="ref">#152534 · dark cards</span></div></div><div class="sw"><div style="background:#1E7148"></div><div class="d"><b>Success</b><span class="ref">#1E7148 · cleared</span></div></div><div class="sw"><div style="background:#8F5600"></div><div class="d"><b>Warning</b><span class="ref">#8F5600 · needs review</span></div></div><div class="sw"><div style="background:#B3261E"></div><div class="d"><b>Error</b><span class="ref">#B3261E · mismatch</span></div></div><div class="sw"><div style="background:#1F5C94"></div><div class="d"><b>Info</b><span class="ref">#1F5C94 · system note</span></div></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Pairing</th><th>Ratio</th><th>Text ≥ 4.5</th><th>Large / UI ≥ 3</th></tr></thead>
+    <tbody><tr><td><span class="dot" style="background:#13283B"></span>Chart Ink on White</td><td class="num">15.06</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#3B4B5C"></span>Slate 700 on Survey Paper</td><td class="num">8.12</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#5E6E80"></span>Slate 500 on Survey Paper</td><td class="num">4.74</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#C2410C"></span>Signal on White</td><td class="num">5.18</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#C2410C"></span>Signal on Survey Paper</td><td class="num">4.70</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#FFFFFF"></span>White on Signal</td><td class="num">5.18</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#C2410C"></span>Signal on Chart Ink</td><td class="num">2.91</td><td><span class="pill" style="color:var(--err)">Not allowed</span></td><td><span class="pill" style="color:var(--err)">Not allowed</span></td></tr><tr><td><span class="dot" style="background:#FF8A4C"></span>Signal Light on Chart Ink</td><td class="num">6.45</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#FF8A4C"></span>Signal Light on Night</td><td class="num">7.60</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#1E7148"></span>Success on Survey Paper</td><td class="num">5.43</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#8F5600"></span>Warning on Survey Paper</td><td class="num">5.44</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#B3261E"></span>Error on Survey Paper</td><td class="num">5.93</td><td><span class="pill" style="color:var(--fg)">Pass</span></td><td><span class="pill" style="color:var(--fg)">Pass</span></td></tr><tr><td><span class="dot" style="background:#C9D2DB"></span>Hairline on White</td><td class="num">1.53</td><td><span class="pill" style="color:var(--err)">Rules only</span></td><td><span class="pill" style="color:var(--err)">Rules only</span></td></tr></tbody>
+  </table></div>
+  <p class="ref">Full table with RGB, HSL and CMYK values: identity/colors.md. CMYK values are conversions for briefing only. Match them on printer proofs before any print run.</p>
+</section>
+
+<!-- 3 TYPE -->
+<section class="sec">
+  <div class="sec-head"><span class="tag">3 · Typography</span><h2>IBM Plex Sans and Plex Mono</h2>
+    <p>Plex is engineered and impartial, and it is free under the OFL license, so it carries no pageview fees and can be used in any third-party tool. Mono sets every figure and citation, so all proof on a page looks the same.</p></div>
+  <div class="panel" style="gap:16px">
+    <div class="trow"><span class="ref">Display 48 / 600</span><span style="font-size:clamp(30px,4.6vw,48px);font-weight:600;line-height:1.1;letter-spacing:-.015em">Finished close. Signed and insured.</span></div>
+    <div class="trow"><span class="ref">H2 32 / 600</span><span style="font-size:clamp(24px,3.4vw,32px);font-weight:600;line-height:1.2">Every figure has a source line.</span></div>
+    <div class="trow"><span class="ref">H3 24 / 600</span><span style="font-size:24px;font-weight:600">Exceptions this period</span></div>
+    <div class="trow"><span class="ref">Lead 19 / 400</span><span style="font-size:19px">Upload the month's documents. Within minutes you see which items reconcile and which need a person.</span></div>
+    <div class="trow"><span class="ref">Body 16 / 400</span><span style="color:var(--fg2);max-width:65ch">We reconcile your ledgers against bank, payroll and tax records. Software flags exceptions within minutes, a credentialed reviewer clears each one and signs off, and you receive a finished file instead of a timesheet.</span></div>
+    <div class="trow"><span class="ref">Small 14 / 500</span><span style="font-size:14px;font-weight:500">Reviewer sign-off required before release</span></div>
+    <div class="trow"><span class="ref">Label 12 mono</span><span class="tag">Engagement DM-2026-0418 · UK-hosted</span></div>
+    <div class="trow"><span class="ref">Figures 14 mono</span>
+      <div class="figs"><span><span>Accrued liabilities</span><span>£ 1,284,610.00</span></span><span><span>Deferred revenue</span><span>£ 96,250.40</span></span><span class="cite" style="display:block;width:max-content;max-width:100%">source: AP_Aging_Oct.pdf · p.14 · L.22</span></div></div>
+  </div>
+</section>
+
+<!-- 4 IMAGERY + ICONS -->
+<section class="sec">
+  <div class="sec-head"><span class="tag">4 · Imagery and iconography</span><h2>Level horizons, real paperwork</h2>
+    <p>Photography shows the work in daylight with one strong horizontal in the frame. Illustrations are survey-chart diagrams of the process. Icons are drawn like an inspector's marks: thin, square-ended and exact.</p></div>
+  <div class="do-no">
+    <div class="panel"><div class="cap"><h3>Photograph</h3><span class="ref">imagery.md</span></div>
+      <ul style="font-size:14px"><li>Real documents, annotated PDFs and a reviewer's desk in side daylight</li><li>Low, wide frames with one strong horizontal (desk edge, window line, skyline)</li><li>True color, slightly cool, gently desaturated</li><li>People at work, not looking at the camera</li></ul></div>
+    <div class="panel"><div class="cap"><h3>Reject</h3><span class="ref">imagery.md</span></div>
+      <ul style="font-size:14px"><li>Handshakes, headsets, rows of offshore cubicles</li><li>Glowing brains, robots, holographic charts, "AI" stock imagery</li><li>Stacks of coins and dramatic studio light</li><li>Orange staged into a photo to match the brand</li></ul></div>
+  </div>
+  <div class="panel chart">
+    <div class="cap"><h3>Illustration style: how a file moves</h3><span class="ref">1.5px ink lines, one Signal point</span></div>
+    <svg viewBox="0 0 720 150" role="img" aria-label="Process diagram from upload to sign-off along a horizon line">
+      <path d="M20 90H700" stroke="var(--mark)" stroke-width="2.5"/>
+      <g stroke="var(--line)" stroke-width="1"><path d="M20 86v8"/><path d="M40 86v8"/><path d="M60 86v8"/><path d="M80 86v8"/><path d="M100 86v8"/><path d="M120 86v8"/><path d="M140 86v8"/><path d="M160 86v8"/><path d="M180 86v8"/><path d="M200 86v8"/><path d="M220 86v8"/><path d="M240 86v8"/><path d="M260 86v8"/><path d="M280 86v8"/><path d="M300 86v8"/><path d="M320 86v8"/><path d="M340 86v8"/><path d="M360 86v8"/><path d="M380 86v8"/><path d="M400 86v8"/><path d="M420 86v8"/><path d="M440 86v8"/><path d="M460 86v8"/><path d="M480 86v8"/><path d="M500 86v8"/><path d="M520 86v8"/><path d="M540 86v8"/><path d="M560 86v8"/><path d="M580 86v8"/><path d="M600 86v8"/><path d="M620 86v8"/><path d="M640 86v8"/><path d="M660 86v8"/><path d="M680 86v8"/><path d="M700 86v8"/></g>
+      <g fill="none" stroke="var(--mark)" stroke-width="1.5">
+        <circle cx="80" cy="90" r="6" fill="var(--surface)"/><circle cx="220" cy="90" r="6" fill="var(--surface)"/><circle cx="360" cy="90" r="6" fill="var(--surface)"/><circle cx="500" cy="90" r="6" fill="var(--surface)"/>
+        <path d="M360 84V48M500 84V38" stroke-dasharray="3 3"/>
+      </g>
+      <path d="M628 90a12 12 0 0 1 24 0z" fill="var(--mark-accent)"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--muted)" text-anchor="middle">
+        <text x="80" y="122">UPLOAD</text><text x="220" y="122">EXTRACT</text><text x="360" y="122">RULE CHECK</text><text x="500" y="122">HUMAN REVIEW</text><text x="640" y="122" fill="var(--fg)">SIGNED OFF</text>
+        <text x="360" y="40">412 lines</text><text x="500" y="30">9 exceptions</text>
+      </g>
+    </svg>
+    <p class="ref">Diagram counts are illustrative sample values.</p>
+  </div>
+  <div class="icons" id="icons"></div>
+  <p class="ref">24px grid · 20px live area · 1.5px stroke · butt caps · mitre joins · identity/iconography/*.svg</p>
+</section>
+
+<!-- 5 MOTION -->
+<section class="sec">
+  <div class="sec-head"><span class="tag">5 · Motion</span><h2>An instrument settling into place</h2>
+    <p>Motion is short and decelerating and never bounces. Figures never count up, because a ticking number undermines trust in it. Under reduced-motion settings, everything shows in its final state.</p></div>
+  <div class="tokens" id="tokens">
+    <div class="tok" style="--d:100ms"><div class="cap"><b style="font-weight:500">Fast · 100ms</b><span class="ref">hover, focus</span></div><div class="track"><i></i></div></div>
+    <div class="tok" style="--d:200ms"><div class="cap"><b style="font-weight:500">Base · 200ms</b><span class="ref">panels, rows</span></div><div class="track"><i></i></div></div>
+    <div class="tok" style="--d:400ms"><div class="cap"><b style="font-weight:500">Slow · 400ms</b><span class="ref">brand moments</span></div><div class="track"><i></i></div></div>
+  </div>
+  <p class="ref">Ease cubic-bezier(.2, 0, 0, 1) · exit cubic-bezier(.4, 0, 1, 1) · list stagger 30ms, max 6 items</p>
+  <div class="grid2">
+    <div class="panel">
+      <div class="cap"><h3>Logo build · 1200ms</h3><span class="ref">horizon → sun → reflection</span></div>
+      <div style="display:grid;place-items:center;padding:20px 0">
+        <svg class="build" id="build" viewBox="0 0 170.51 48" style="width:min(100%,320px);height:auto" aria-label="Daymark logo build animation">
+          <defs><clipPath id="above"><rect x="0" y="0" width="48" height="25"/></clipPath></defs>
+          <g clip-path="url(#above)"><path class="sun sunp" d="M11 25a13 13 0 0 1 26 0z"/></g>
+          <path class="hz hzp" pathLength="1" d="M5 25h38"/>
+          <path class="rf rfl" pathLength="1" d="M11.35 28A13 13 0 0 0 24 38"/>
+          <path class="rf rfr" pathLength="1" d="M36.65 28A13 13 0 0 1 24 38"/>
+          <use class="wmg" href="#wm" x="53" y="16" width="116.51" height="18"/>
+        </svg>
+      </div>
+      <button class="btn ghost" id="replay-build" type="button">Replay build</button>
+    </div>
+    <div class="panel">
+      <div class="cap"><h3>Verify · 400ms</h3><span class="ref">on reviewer sign-off</span></div>
+      <p style="font-size:14px">The status icon draws its check, then a Signal underline sweeps once under the cited figure.</p>
+      <div class="verify-demo" id="verify">
+        <svg viewBox="0 0 24 24" class="icn"><path class="chk" pathLength="1" d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>
+        <span>Accrued liabilities</span><span class="amt">£ 1,284,610.00</span>
+      </div>
+      <button class="btn ghost" id="replay-verify" type="button">Replay verify</button>
+    </div>
+  </div>
+</section>
+
+<!-- 6 APPLICATIONS -->
+<section class="sec">
+  <div class="sec-head"><span class="tag">6 · Applications</span><h2>Stress test: five surfaces</h2>
+    <p>The system applied to the five surfaces Daymark will use first. Names, figures and file names below are sample content.</p></div>
+
+  <figure class="mock t-light" style="margin:0">
+    <div class="mock-bar"><i></i><i></i><i></i><span>Homepage · light</span></div>
+    <div class="site">
+      <div class="nav"><div class="hero-lock" style="gap:10px"><svg width="30" height="30"><use href="#mer"/></svg><svg viewBox="0 0 116.51 18.00" style="height:13px;width:auto;aspect-ratio:116.51/18"><use href="#wm"/></svg></div>
+        <div class="links"><span>How it works</span><span>Outcomes</span><span>Security</span><span>Pricing</span></div></div>
+      <div class="site-hero">
+        <div style="display:grid;gap:18px;padding-bottom:32px">
+          <span class="tag">Finance and compliance operations · US and UK</span>
+          <h3>Close the month with proof attached.</h3>
+          <p style="font-size:16px">Daymark returns finished reconciliations and compliance checks. Every figure links to the page and line it came from, has been reviewed by a credentialed accountant, and is covered by contract.</p>
+          <div class="cta"><span class="btn">Book a scoping call</span><span class="btn ghost">See a sample file</span></div>
+        </div>
+        <div class="proofcard">
+          <div class="cap"><span class="tag">Sample · October close</span><span class="st ok"><svg class="icn" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>Signed off</span></div>
+          <div class="row"><span>Bank reconciliation</span><span>£ 4,118,902.15</span></div>
+          <div class="row"><span>Accrued liabilities</span><span>£ 1,284,610.00</span></div>
+          <div class="row"><span class="cite" style="font-size:12px">AP_Aging_Oct.pdf · p.14 · L.22</span></div>
+        </div>
+      </div>
+      <div class="horizon"></div>
+      <div class="facts"><div><b>US- or UK-hosted</b>Your files stay in the region you choose.</div><div><b>Zero-download review</b>Reviewers work in remote desktops. Nothing reaches a laptop.</div><div><b>Page-and-line proof</b>Every number links to its source.</div></div>
+    </div>
+  </figure>
+
+  <div class="grid2">
+    <figure class="mock t-light" style="margin:0"><div class="mock-bar"><i></i><i></i><i></i><span>Review queue · light</span></div>
+<div class="app"><nav class="side"><div style="display:flex;gap:8px;align-items:center;padding:4px 8px 12px"><svg width="22" height="22" viewBox="0 0 24 24"><use href="#mer-s"/></svg><span class="tag" style="color:var(--fg)">DM-0418</span></div>
+<a class="on"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 9.5v5"/><path d="M12 16.5v1.75"/></svg>Exceptions</a><a><svg class="icn" viewBox="0 0 24 24"><path d="M5.5 3h9l4 4v14h-13z"/><path d="M14.5 3v4h4"/></svg>Documents</a><a><svg class="icn" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M6 17.5v-3l9.5-9.5 3 3-9.5 9.5z"/></svg>Sign-off</a><a><svg class="icn" viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 17v-4"/><path d="M12 17v-7"/><path d="M15 17v-2.5"/></svg>Reports</a><a><svg class="icn" viewBox="0 0 24 24"><path d="M5 10.5h14v10H5z"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Access</a></nav>
+<div class="main"><div class="cap"><div style="display:grid;gap:2px"><span class="tag">October close · UK-hosted</span><b style="font-size:17px;font-weight:600">Exceptions this period</b></div><span class="btn" style="font-size:13px;padding:8px 12px">Sign off 2 cleared</span></div>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Item</th><th style="text-align:right">Amount</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td class="num">EX-0412</td><td>Supplier invoice 88213</td><td class="num" style="text-align:right">£ 12,480.00</td><td><span class="cite" style="font-size:12px">Invoices_Oct.pdf · p.3 · L.14</span></td><td><span class="st ok"><svg class="icn" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>Cleared</span></td></tr><tr><td class="num">EX-0413</td><td>Payroll accrual, Oct</td><td class="num" style="text-align:right">£ 64,902.55</td><td><span class="cite" style="font-size:12px">Payroll_Oct.xlsx · Sheet2 · R41</span></td><td><span class="st warn"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 9.5v5"/><path d="M12 16.5v1.75"/></svg>Needs review</span></td></tr><tr><td class="num">EX-0414</td><td>VAT return box 6</td><td class="num" style="text-align:right">£ 418,330.00</td><td><span class="cite" style="font-size:12px">VAT_Q3.pdf · p.2 · L.9</span></td><td><span class="st err"><svg class="icn" viewBox="0 0 24 24"><path d="M6 21V3.5"/><path d="M6 4.5h12l-3 4 3 4H6"/></svg>Mismatch £ 1,200</span></td></tr><tr><td class="num">EX-0415</td><td>Bank fee, Barclays</td><td class="num" style="text-align:right">£ 38.50</td><td><span class="cite" style="font-size:12px">Stmt_0931.pdf · p.6 · L.31</span></td><td><span class="st ok"><svg class="icn" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>Cleared</span></td></tr></tbody></table></div>
+<span class="ref">Sample data</span></div></div></figure>
+    <figure class="mock t-dark" style="margin:0"><div class="mock-bar"><i></i><i></i><i></i><span>Review queue · dark</span></div>
+<div class="app"><nav class="side"><div style="display:flex;gap:8px;align-items:center;padding:4px 8px 12px"><svg width="22" height="22" viewBox="0 0 24 24"><use href="#mer-s"/></svg><span class="tag" style="color:var(--fg)">DM-0418</span></div>
+<a class="on"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 9.5v5"/><path d="M12 16.5v1.75"/></svg>Exceptions</a><a><svg class="icn" viewBox="0 0 24 24"><path d="M5.5 3h9l4 4v14h-13z"/><path d="M14.5 3v4h4"/></svg>Documents</a><a><svg class="icn" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M6 17.5v-3l9.5-9.5 3 3-9.5 9.5z"/></svg>Sign-off</a><a><svg class="icn" viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 17v-4"/><path d="M12 17v-7"/><path d="M15 17v-2.5"/></svg>Reports</a><a><svg class="icn" viewBox="0 0 24 24"><path d="M5 10.5h14v10H5z"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Access</a></nav>
+<div class="main"><div class="cap"><div style="display:grid;gap:2px"><span class="tag">October close · UK-hosted</span><b style="font-size:17px;font-weight:600">Exceptions this period</b></div><span class="btn" style="font-size:13px;padding:8px 12px">Sign off 2 cleared</span></div>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Item</th><th style="text-align:right">Amount</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td class="num">EX-0412</td><td>Supplier invoice 88213</td><td class="num" style="text-align:right">£ 12,480.00</td><td><span class="cite" style="font-size:12px">Invoices_Oct.pdf · p.3 · L.14</span></td><td><span class="st ok"><svg class="icn" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>Cleared</span></td></tr><tr><td class="num">EX-0413</td><td>Payroll accrual, Oct</td><td class="num" style="text-align:right">£ 64,902.55</td><td><span class="cite" style="font-size:12px">Payroll_Oct.xlsx · Sheet2 · R41</span></td><td><span class="st warn"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3.5l9 16H3z"/><path d="M12 9.5v5"/><path d="M12 16.5v1.75"/></svg>Needs review</span></td></tr><tr><td class="num">EX-0414</td><td>VAT return box 6</td><td class="num" style="text-align:right">£ 418,330.00</td><td><span class="cite" style="font-size:12px">VAT_Q3.pdf · p.2 · L.9</span></td><td><span class="st err"><svg class="icn" viewBox="0 0 24 24"><path d="M6 21V3.5"/><path d="M6 4.5h12l-3 4 3 4H6"/></svg>Mismatch £ 1,200</span></td></tr><tr><td class="num">EX-0415</td><td>Bank fee, Barclays</td><td class="num" style="text-align:right">£ 38.50</td><td><span class="cite" style="font-size:12px">Stmt_0931.pdf · p.6 · L.31</span></td><td><span class="st ok"><svg class="icn" viewBox="0 0 24 24"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>Cleared</span></td></tr></tbody></table></div>
+<span class="ref">Sample data</span></div></div></figure>
+  </div>
+
+  <div class="paper-mocks">
+    <figure><div class="art"><svg viewBox="0 0 850 550"><rect width="850" height="550" fill="#FFFFFF"/><svg x="60" y="60" width="300" height="84.45" viewBox="0 0 170.51 48.00"><g transform="translate(0 0) scale(1)"><path d="M11 25a13 13 0 0 1 26 0z" fill="#C2410C"/><path d="M5 25h38" stroke="#13283B" stroke-width="2.5"/><path d="M11.35 28a13 13 0 0 0 25.3 0" fill="none" stroke="#13283B" stroke-width="2"/></g><path d="M55.72829736747851 32.0V18.0H60.6700778731644Q62.46645060104764 18.0 63.79868716701737 18.77648855826916Q65.1309237329871 19.552977116538322 65.85862299091153 21.10741837728331Q66.58632224883596 22.661859638028297 66.58632224883596 25.0Q66.58632224883596 27.338140361971703 65.85862299091153 28.89258162271669Q65.1309237329871 30.447022883461678 63.79868716701737 31.22351144173084Q62.46645060104764 32.0 60.6700778731644 32.0ZM57.99549773907593 29.993324257924428H60.6700778731644Q61.722063037249285 29.993324257924428 62.5103749272475 29.548914868373927Q63.2986868172457 29.104505478823423 63.735885663838644 28.24306472734599Q64.1730845104316 27.381623975868553 64.1730845104316 26.117572948379298V23.882427051620702Q64.1730845104316 22.609811515042978 63.735885663838644 21.74690661935888Q63.2986868172457 20.884001723674785 62.5103749272475 20.44533873287518Q61.722063037249285 20.006675742075572 60.6700778731644 20.006675742075572H57.99549773907593ZM83.68619954893447 32.0H81.32164093279907L80.08891965325036 28.21077520594556H74.85242014013252L73.61969886058381 32.0H71.32387667330767L76.09795635409205 18.0H78.93781339541547ZM79.53068406943947 26.255486518400787 78.1510439984778 22.105954932619987 77.50650225532773 20.078340459348137H77.40621572237644L76.77023848831483 22.105954932619987L75.39059841735316 26.255486518400787ZM94.64268445558739 32.0H92.3669195749015V26.489876908354226L87.56173050232807 18.0H90.1210056075394L93.54334230614255 24.24251348719556H93.59494971682486L96.96589936089721 18.0H99.48235192066619L94.64268445558739 26.446834006760387ZM104.64806814111748 32.0V18.0H107.31414742456126L109.62769604002507 22.363203600689467L111.07723797904728 25.121886332602077H111.15183098473317L112.6043012121687 22.363203600689467L114.90928531854406 18.0H117.53795792106914V32.0H115.3708237262715V23.58931419569305V21.319689906429083H115.28766621149714L114.17280119537966 23.53792714116225L111.08873077654907 29.147171326558023L108.03035388498388 23.546491650250715L106.89835985068947 21.25973834280981H106.81520233591512V23.58931419569305V32.0ZM135.27359209907772 32.0H132.90903348294233L131.67631220339362 28.21077520594556H126.43981269027579L125.20709141072707 32.0H122.91126922345093L127.68534890423531 18.0H130.52520594555875ZM131.11807661958275 26.255486518400787 129.73843654862105 22.105954932619987 129.093894805471 20.078340459348137H128.9936082725197L128.3576310384581 22.105954932619987L126.97799096749642 26.255486518400787ZM142.91813384222783 26.359646422815185V32.0H140.6509334706304V18.0H146.68078368441084Q147.93853742277045 18.0 148.8410060412563 18.504140597018267Q149.74347465974213 19.008281194036535 150.23623263733435 19.942189738538683Q150.7289906149266 20.876098283040832 150.7289906149266 22.185459432082737Q150.7289906149266 23.658427678411535 150.04546786857543 24.69126878973406Q149.36194512222423 25.72410990105659 148.03230631044056 26.113542879208453L151.04449165584708 32.0H148.50527385722603L145.72499132566264 26.359646422815185ZM142.91813384222783 24.435907839362464H146.51805801172998Q147.0943040383238 24.435907839362464 147.50141692503138 24.235224595384132Q147.90852981173893 24.0345413514058 148.12927036230752 23.64320351674427Q148.3500109128761 23.251865682082737 148.3500109128761 22.695676962079155V21.72121309209348Q148.3500109128761 21.15645986300143 148.12927036230752 20.769404282884132Q147.90852981173893 20.382348702766834 147.50141692503138 20.1816654587885Q147.0943040383238 19.98098221481017 146.51805801172998 19.98098221481017H142.91813384222783ZM165.43275919479765 32.0 161.18199599301576 25.454359693991762 159.264838713288 27.66066341892013V32.0H156.99763834169056V18.0H159.264838713288V22.560407665875715V25.10724489053546H159.35070416032414L161.34787031026147 22.560407665875715L165.11747851002866 18.0H167.77433221592946L162.77354522967408 23.8943605614255L168.1610572618195 32.0Z" fill="#13283B"/></svg>
+<g style="font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif" fill="#13283B"><text x="60" y="400" font-size="30" font-weight="600">A. Rao</text><text x="60" y="440" font-size="22" fill="#3B4B5C">Engagement Lead · London</text></g>
+<g style="font-family:'IBM Plex Mono',Menlo,monospace" font-size="18" fill="#5E6E80"><text x="60" y="490">SAMPLE · +44 20 0000 0000</text></g>
+<path d="M60 340h730" stroke="#C9D2DB" stroke-width="2"/></svg></div><figcaption class="ref">Business card front · 85 × 55 mm</figcaption></figure>
+    <figure><div class="art"><svg viewBox="0 0 850 550"><rect width="850" height="550" fill="#13283B"/><svg x="305" y="95" width="240" height="240.00" viewBox="0 0 48.00 48.00"><g transform="translate(0 0) scale(1)"><path d="M11 25a13 13 0 0 1 26 0z" fill="#FF8A4C"/><path d="M5 25h38" stroke="#E7ECF1" stroke-width="2.5"/><path d="M11.35 28a13 13 0 0 0 25.3 0" fill="none" stroke="#E7ECF1" stroke-width="2"/></g></svg>
+<text x="425" y="470" text-anchor="middle" style="font-family:'IBM Plex Mono',Menlo,monospace" font-size="18" letter-spacing="2" fill="#9AAABA">FINISHED OUTCOMES · PROOF ATTACHED</text></svg></div><figcaption class="ref">Business card back · Ink, reversed glyph</figcaption></figure>
+    <figure><div class="art"><svg viewBox="0 0 1200 627"><rect width="1200" height="627" fill="#F2F4F6"/>
+<text x="80" y="110" style="font-family:'IBM Plex Mono',Menlo,monospace" font-size="20" letter-spacing="2" fill="#5E6E80">MONTH-END CLOSE · UK</text>
+<g style="font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif" font-weight="600" fill="#13283B" font-size="64"><text x="80" y="230">Every number in your close</text><text x="80" y="310">has a source line.</text></g>
+<path d="M0 420h1200" stroke="#13283B" stroke-width="3"/>
+<text x="80" y="400" style="font-family:'IBM Plex Mono',Menlo,monospace" font-size="22" fill="#13283B">Accrued liabilities  £1,284,610.00</text>
+<text x="80" y="470" style="font-family:'IBM Plex Mono',Menlo,monospace" font-size="20" fill="#3B4B5C">source: AP_Aging_Oct.pdf · p.14 · L.22</text><path d="M80 478h456" stroke="#C2410C" stroke-width="2.5"/>
+<svg x="80" y="530" width="260" height="73.19" viewBox="0 0 170.51 48.00"><g transform="translate(0 0) scale(1)"><path d="M11 25a13 13 0 0 1 26 0z" fill="#C2410C"/><path d="M5 25h38" stroke="#13283B" stroke-width="2.5"/><path d="M11.35 28a13 13 0 0 0 25.3 0" fill="none" stroke="#13283B" stroke-width="2"/></g><path d="M55.72829736747851 32.0V18.0H60.6700778731644Q62.46645060104764 18.0 63.79868716701737 18.77648855826916Q65.1309237329871 19.552977116538322 65.85862299091153 21.10741837728331Q66.58632224883596 22.661859638028297 66.58632224883596 25.0Q66.58632224883596 27.338140361971703 65.85862299091153 28.89258162271669Q65.1309237329871 30.447022883461678 63.79868716701737 31.22351144173084Q62.46645060104764 32.0 60.6700778731644 32.0ZM57.99549773907593 29.993324257924428H60.6700778731644Q61.722063037249285 29.993324257924428 62.5103749272475 29.548914868373927Q63.2986868172457 29.104505478823423 63.735885663838644 28.24306472734599Q64.1730845104316 27.381623975868553 64.1730845104316 26.117572948379298V23.882427051620702Q64.1730845104316 22.609811515042978 63.735885663838644 21.74690661935888Q63.2986868172457 20.884001723674785 62.5103749272475 20.44533873287518Q61.722063037249285 20.006675742075572 60.6700778731644 20.006675742075572H57.99549773907593ZM83.68619954893447 32.0H81.32164093279907L80.08891965325036 28.21077520594556H74.85242014013252L73.61969886058381 32.0H71.32387667330767L76.09795635409205 18.0H78.93781339541547ZM79.53068406943947 26.255486518400787 78.1510439984778 22.105954932619987 77.50650225532773 20.078340459348137H77.40621572237644L76.77023848831483 22.105954932619987L75.39059841735316 26.255486518400787ZM94.64268445558739 32.0H92.3669195749015V26.489876908354226L87.56173050232807 18.0H90.1210056075394L93.54334230614255 24.24251348719556H93.59494971682486L96.96589936089721 18.0H99.48235192066619L94.64268445558739 26.446834006760387ZM104.64806814111748 32.0V18.0H107.31414742456126L109.62769604002507 22.363203600689467L111.07723797904728 25.121886332602077H111.15183098473317L112.6043012121687 22.363203600689467L114.90928531854406 18.0H117.53795792106914V32.0H115.3708237262715V23.58931419569305V21.319689906429083H115.28766621149714L114.17280119537966 23.53792714116225L111.08873077654907 29.147171326558023L108.03035388498388 23.546491650250715L106.89835985068947 21.25973834280981H106.81520233591512V23.58931419569305V32.0ZM135.27359209907772 32.0H132.90903348294233L131.67631220339362 28.21077520594556H126.43981269027579L125.20709141072707 32.0H122.91126922345093L127.68534890423531 18.0H130.52520594555875ZM131.11807661958275 26.255486518400787 129.73843654862105 22.105954932619987 129.093894805471 20.078340459348137H128.9936082725197L128.3576310384581 22.105954932619987L126.97799096749642 26.255486518400787ZM142.91813384222783 26.359646422815185V32.0H140.6509334706304V18.0H146.68078368441084Q147.93853742277045 18.0 148.8410060412563 18.504140597018267Q149.74347465974213 19.008281194036535 150.23623263733435 19.942189738538683Q150.7289906149266 20.876098283040832 150.7289906149266 22.185459432082737Q150.7289906149266 23.658427678411535 150.04546786857543 24.69126878973406Q149.36194512222423 25.72410990105659 148.03230631044056 26.113542879208453L151.04449165584708 32.0H148.50527385722603L145.72499132566264 26.359646422815185ZM142.91813384222783 24.435907839362464H146.51805801172998Q147.0943040383238 24.435907839362464 147.50141692503138 24.235224595384132Q147.90852981173893 24.0345413514058 148.12927036230752 23.64320351674427Q148.3500109128761 23.251865682082737 148.3500109128761 22.695676962079155V21.72121309209348Q148.3500109128761 21.15645986300143 148.12927036230752 20.769404282884132Q147.90852981173893 20.382348702766834 147.50141692503138 20.1816654587885Q147.0943040383238 19.98098221481017 146.51805801172998 19.98098221481017H142.91813384222783ZM165.43275919479765 32.0 161.18199599301576 25.454359693991762 159.264838713288 27.66066341892013V32.0H156.99763834169056V18.0H159.264838713288V22.560407665875715V25.10724489053546H159.35070416032414L161.34787031026147 22.560407665875715L165.11747851002866 18.0H167.77433221592946L162.77354522967408 23.8943605614255L168.1610572618195 32.0Z" fill="#13283B"/></svg></svg></div><figcaption class="ref">LinkedIn post · 1200 × 627</figcaption></figure>
+    <figure style="margin:0"><div class="endcard" id="endcard">
+      <div class="inner build" id="endbuild">
+        <svg class="g" viewBox="0 0 48 48" aria-label="Daymark">
+          <defs><clipPath id="above2"><rect x="0" y="0" width="48" height="25"/></clipPath></defs>
+          <g clip-path="url(#above2)"><path class="sun sunp" d="M11 25a13 13 0 0 1 26 0z"/></g>
+          <path class="hz hzp" pathLength="1" d="M5 25h38"/>
+          <path class="rf rfl" pathLength="1" d="M11.35 28A13 13 0 0 0 24 38"/>
+          <path class="rf rfr" pathLength="1" d="M36.65 28A13 13 0 0 1 24 38"/>
+        </svg>
+        <svg class="w wmg" viewBox="0 0 116.51 18.00" style="aspect-ratio:116.51/18"><use href="#wm"/></svg>
+        <p class="wmg">Finished outcomes. Proof attached.</p>
+      </div>
+      <button class="btn" id="replay-end" type="button">Replay</button>
+    </div><figcaption class="ref">Video end card · 16:9 · plays the logo build</figcaption></figure>
+  </div>
+</section>
+
+<!-- HISTORY + FILES -->
+<section class="sec">
+  <div class="sec-head"><span class="tag">Record</span><h2>How we got here</h2></div>
+  <div class="history">
+    <div class="panel"><span class="tag">Round 1 · rejected</span><p style="font-size:14px">Three nautical day-shapes: split square, banded tower and buoy topmark. They were rejected as too heavy and clip-art-like.</p></div>
+    <div class="panel"><span class="tag">Round 2 · direction</span><p style="font-size:14px">Four sun-and-horizon marks built from one sun and one line: Clearance, Day Line, Contour and Meridian.</p></div>
+    <div class="panel"><span class="tag">Selected</span><div style="display:flex;gap:12px;align-items:center"><svg><use href="#mer"/></svg><p style="font-size:14px">Meridian, refined with a gap above the reflection, a thinner reflection stroke, a shorter horizon and a small-size master.</p></div></div>
+  </div>
+  <div class="panel">
+    <div class="cap"><h3>Deliverables</h3><span class="ref">~/daymark-identity/identity/</span></div>
+    <div class="files">
+      <span>logo/ · 22 SVGs (glyph, small glyph, wordmark, 2 lockups × 4 color modes, favicon, app icon) + png/ exports + README.md</span>
+      <span>colors.md · typography.md · imagery.md · motion.md</span>
+      <span>iconography/ · 16 SVG icons</span>
+      <span>applications/ · business card front and back, LinkedIn post, video end card (SVG)</span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const ICONS = {"verify": "<path d=\"M4.5 12.5l4.5 4.5L19.5 6.5\"/>", "flag": "<path d=\"M6 21V3.5\"/><path d=\"M6 4.5h12l-3 4 3 4H6\"/>", "exception": "<path d=\"M12 3.5l9 16H3z\"/><path d=\"M12 9.5v5\"/><path d=\"M12 16.5v1.75\"/>", "document": "<path d=\"M5.5 3h9l4 4v14h-13z\"/><path d=\"M14.5 3v4h4\"/>", "citation": "<path d=\"M8 4.5H4.5v15H8\"/><path d=\"M16 4.5h3.5v15H16\"/><path d=\"M8.5 12h7\"/>", "upload": "<path d=\"M12 15.5V4\"/><path d=\"M7 9l5-5 5 5\"/><path d=\"M4 15v5h16v-5\"/>", "search": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5.5 5.5\"/>", "lock": "<path d=\"M5 10.5h14v10H5z\"/><path d=\"M8 10.5V7a4 4 0 0 1 8 0v3.5\"/>", "region": "<path d=\"M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.25\"/>", "hosting": "<path d=\"M4 4h16v7H4z\"/><path d=\"M4 13h16v7H4z\"/><path d=\"M7 7.5h3\"/><path d=\"M7 16.5h3\"/>", "reviewer": "<circle cx=\"12\" cy=\"8\" r=\"3.75\"/><path d=\"M4.5 20.5a7.5 7.5 0 0 1 15 0\"/>", "sign-off": "<path d=\"M3.5 20.5h17\"/><path d=\"M6 17.5v-3l9.5-9.5 3 3-9.5 9.5z\"/>", "insured": "<path d=\"M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6z\"/><path d=\"M8.75 12l2.25 2.25 4.25-4.25\"/>", "report": "<path d=\"M5 3h14v18H5z\"/><path d=\"M9 17v-4\"/><path d=\"M12 17v-7\"/><path d=\"M15 17v-2.5\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>", "settings": "<path d=\"M4 7h3\"/><path d=\"M11 7h9\"/><circle cx=\"9\" cy=\"7\" r=\"2\"/><path d=\"M4 17h9\"/><path d=\"M17 17h3\"/><circle cx=\"15\" cy=\"17\" r=\"2\"/>"};
+const host = document.getElementById('icons');
+for (const [name, body] of Object.entries(ICONS)) {
+  const d = document.createElement('div'); d.className = 'ic';
+  d.innerHTML = `<svg viewBox="0 0 24 24" class="icn" aria-hidden="true">${body}</svg><span>${name}</span>`;
+  host.appendChild(d);
+}
+function replay(el, cls){ el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls); }
+const build = document.getElementById('build'), verify = document.getElementById('verify'), endb = document.getElementById('endbuild');
+document.getElementById('replay-build').addEventListener('click', () => replay(build, 'play'));
+document.getElementById('replay-verify').addEventListener('click', () => replay(verify, 'play'));
+document.getElementById('replay-end').addEventListener('click', () => replay(endb, 'play'));
+const toks = document.querySelectorAll('.tok');
+function runTokens(){ toks.forEach(t => replay(t, 'run')); }
+document.getElementById('tokens').addEventListener('click', runTokens);
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const t = e.target;
+    if (t.id === 'tokens') runTokens(); else replay(t, 'play');
+    io.unobserve(t);
+  }), {threshold: .5});
+  [build, verify, endb, document.getElementById('tokens')].forEach(el => io.observe(el));
+}
+</script>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daymark: policy checking and bordereaux for MGAs</title>
+  <meta name="description" content="Daymark checks every issued policy against its binder and every bordereau against carrier rules. Each finding is cited to page and line and signed off by a credentialed reviewer. Send one policy for a free check.">
+  <link rel="canonical" href="https://trydaymark.in/">
+  <meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1924" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daymark">
+  <meta property="og:title" content="Every MGA policy, checked against its binder">
+  <meta property="og:description" content="Policy checking and bordereaux reconciliation for MGAs in the US and UK. Every finding cited to page and line, signed off by a reviewer.">
+  <meta property="og:url" content="https://trydaymark.in/">
+  <meta property="og:image" content="https://trydaymark.in/assets/lockup-horizontal-1024.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://trydaymark.in/#org",
+        "name": "Daymark",
+        "url": "https://trydaymark.in/",
+        "logo": "https://trydaymark.in/assets/lockup-horizontal-1024.png",
+        "email": "pavan@trydaymark.in",
+        "areaServed": ["US", "GB"],
+        "description": "Policy checking and bordereaux reconciliation for commercial MGAs and Lloyd's coverholders."
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://trydaymark.in/#page",
+        "url": "https://trydaymark.in/",
+        "name": "Daymark: policy checking and bordereaux for MGAs",
+        "about": { "@id": "https://trydaymark.in/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Do you need our policy admin system?", "acceptedAnswer": { "@type": "Answer", "text": "Not for the sample. Email the binder and policy as PDFs." } },
+          { "@type": "Question", "name": "Can we redact the insured's name?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Forms, dates and limits stay readable." } },
+          { "@type": "Question", "name": "Are MGAs using Daymark today?", "acceptedAnswer": { "@type": "Answer", "text": "Our first MGAs are onboarding now, so the first check is free." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="nav__brand" href="#top" aria-label="Daymark home">
+        <picture>
+          <source srcset="assets/lockup-horizontal-reversed.svg" media="(prefers-color-scheme: dark)">
+          <img src="assets/lockup-horizontal.svg" width="142" height="40" alt="Daymark">
+        </picture>
+      </a>
+      <a class="btn btn--quiet" href="mailto:pavan@trydaymark.in?subject=Free%20policy%20check&amp;body=Attached%3A%20the%20binder%20(and%20quote%2C%20if%20we%20have%20it)%20and%20the%20issued%20policy.%0A%0AMGA%3A%0ACarrier%3A%0ALine%20of%20business%3A">Free policy check</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__top">
+          <h1 id="hero-title">Every MGA policy, checked against its binder.</h1>
+          <div class="hero__side">
+            <p class="lead">Software reads every page, and a credentialed reviewer signs off each finding.</p>
+            <div class="actions">
+              <a class="btn" href="mailto:pavan@trydaymark.in?subject=Free%20policy%20check&amp;body=Attached%3A%20the%20binder%20(and%20quote%2C%20if%20we%20have%20it)%20and%20the%20issued%20policy.%0A%0AMGA%3A%0ACarrier%3A%0ALine%20of%20business%3A">Get a free policy check</a>
+              <a class="btn btn--quiet" href="mailto:pavan@trydaymark.in?subject=20-minute%20call%20about%20Daymark&amp;body=Two%20times%20that%20suit%20us%20this%20week%3A">Ask for a 20-minute call</a>
+            </div>
+            <p class="note">Email a binder and its issued policy to <a href="mailto:pavan@trydaymark.in?subject=Free%20policy%20check">pavan@trydaymark.in</a>.</p>
+          </div>
+        </div>
+
+        <hr class="horizon">
+
+        <figure class="check" data-slot="hero" data-kind="product" data-alt="A Daymark policy check: binder terms against the issued policy, each finding cited to page and line">
+          <div class="check__head">
+            <p class="check__meta"><b>Example Contracting LLC</b> <span>General liability renewal</span></p>
+            <p class="check__state"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 17.5v-3l9.5-9.5 3 3-9.5 9.5z"/></svg>Awaiting reviewer sign-off</p>
+          </div>
+          <table class="check__table">
+            <thead>
+              <tr><th scope="col">Check</th><th scope="col">Binder</th><th scope="col">Issued policy</th><th scope="col">Source</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr data-reveal style="--i:0">
+                <th scope="row">Additional insured</th>
+                <td data-label="Binder"><code>CG 20 37 07 04</code></td>
+                <td data-label="Issued"><code>CG 20 37 04 13</code></td>
+                <td data-label="Source"><span class="cite">p.31 L.4</span></td>
+                <td data-label="Result"><span class="status status--bad"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3.5"/><path d="M6 4.5h12l-3 4 3 4H6"/></svg>Mismatch</span></td>
+              </tr>
+              <tr data-reveal style="--i:1">
+                <th scope="row">Waiver of subrogation</th>
+                <td data-label="Binder"><span class="keep">Blanket <code>CG 24 04</code></span></td>
+                <td data-label="Issued">Scheduled, blank</td>
+                <td data-label="Source"><span class="cite">p.44 L.12</span></td>
+                <td data-label="Result"><span class="status status--bad"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3.5"/><path d="M6 4.5h12l-3 4 3 4H6"/></svg>Mismatch</span></td>
+              </tr>
+              <tr data-reveal style="--i:2">
+                <th scope="row">Occurrence limit</th>
+                <td data-label="Binder"><code>$1,000,000</code></td>
+                <td data-label="Issued"><code>$1,000,000</code></td>
+                <td data-label="Source"><span class="cite">p.3 L.18</span></td>
+                <td data-label="Result"><span class="status status--ok"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>Matches</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <figcaption data-keep>Sample check on an example renewal.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="drift" id="policies" aria-labelledby="drift-title">
+      <div class="container drift__grid">
+        <div class="drift__head">
+          <h2 id="drift-title">What changes between bind and issue</h2>
+          <p>Carrier systems swap forms on issuance. We read every endorsement.</p>
+        </div>
+        <div class="drift__table">
+          <table>
+            <thead><tr><th scope="col">Check</th><th scope="col">As bound</th><th scope="col">As issued</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Additional insured edition</th><td><code>CG 20 10 11 85</code></td><td><code>CG 20 10 04 13</code></td></tr>
+              <tr><th scope="row">Retroactive date</th><td>Full prior acts</td><td>Reset to inception</td></tr>
+              <tr><th scope="row">Protective safeguards</th><td>Not quoted</td><td><code>IL 04 15</code> attached</td></tr>
+              <tr><th scope="row">Defense costs</th><td>Outside the limits</td><td>Inside the limits</td></tr>
+              <tr><th scope="row">Primary and non-contributory</th><td><code>CG 20 01</code> bound</td><td>Omitted</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bdx" id="bordereaux" aria-labelledby="bdx-title">
+      <div class="container">
+        <h2 id="bdx-title">Bordereaux checked before carrier upload</h2>
+        <hr class="horizon">
+        <figure class="check" data-slot="bdx" data-kind="product" data-alt="A Daymark bordereau check: rows held before carrier upload, each cited to its file and row">
+          <div class="check__head">
+            <p class="check__meta"><b>Example MGA</b> <span>October risk bordereau</span></p>
+            <p class="check__state"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9 16H3z"/><path d="M12 9.5v5"/><path d="M12 16.5v1.75"/></svg>2 rows held before upload</p>
+          </div>
+          <table class="check__table">
+            <thead><tr><th scope="col">Rule</th><th scope="col">Finding</th><th scope="col">Source</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Endorsement sequencing</th><td data-label="Finding">MTA dated before inception</td><td data-label="Source"><span class="cite">row 412</span></td><td data-label="Result"><span class="status status--bad"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3.5"/><path d="M6 4.5h12l-3 4 3 4H6"/></svg>Held</span></td></tr>
+              <tr><th scope="row">Gross to net</th><td data-label="Finding">IPT inside gross premium</td><td data-label="Source"><span class="cite">row 88</span></td><td data-label="Result"><span class="status status--bad"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3.5"/><path d="M6 4.5h12l-3 4 3 4H6"/></svg>Held</span></td></tr>
+              <tr><th scope="row">Lloyd’s V5.2</th><td data-label="Finding">Risk code and TIV present</td><td data-label="Source"><span class="cite">all rows</span></td><td data-label="Result"><span class="status status--ok"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>Passes</span></td></tr>
+              <tr><th scope="row">Claims to risk</th><td data-label="Finding">TPA policy numbers matched</td><td data-label="Source"><span class="cite">claims file</span></td><td data-label="Result"><span class="status status--ok"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>Passes</span></td></tr>
+            </tbody>
+          </table>
+          <figcaption data-keep>Sample check on an example bordereau.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chain" id="review" aria-labelledby="chain-title">
+      <div class="container">
+        <h2 id="chain-title">Every exception ends with a signature</h2>
+        <ol class="chain__line" aria-label="How a file moves through Daymark">
+          <li><h3>Upload</h3><p>Binders, quotes, policies and bordereaux.</p></li>
+          <li><h3>Extract</h3><p>Every form, date, limit and party, with its page.</p></li>
+          <li><h3>Check</h3><p>Binder against policy, bordereau against carrier rules.</p></li>
+          <li><h3>Review</h3><p>A credentialed reviewer clears each exception.</p></li>
+          <li class="is-sun"><h3>Signed off</h3><p>The checked file, every finding cited.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secure" id="security" aria-labelledby="secure-title">
+      <div class="container secure__grid">
+        <h2 id="secure-title">No file reaches a reviewer’s laptop</h2>
+        <ul class="secure__list">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.25"/></svg><div><h3>US- or UK-hosted</h3><p>Files stay in the region you choose.</p></div></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10.5h14v10H5z"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><div><h3>Zero-download review</h3><p>Reviewers use remote desktops. Nothing reaches a laptop.</p></div></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5H4.5v15H8"/><path d="M16 4.5h3.5v15H16"/><path d="M8.5 12h7"/></svg><div><h3>Page-and-line record</h3><p>Each finding links to its source line.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="faq" id="questions" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <h2 id="faq-title">Before you email us a policy</h2>
+        <div class="faq__list">
+          <details open><summary>Are MGAs using Daymark today?</summary><p>Our first MGAs are onboarding now, so the first check is free.</p></details>
+          <details><summary>Do you need our policy admin system?</summary><p>Not for the sample. Email the binder and policy as PDFs.</p></details>
+          <details><summary>Can we redact the insured’s name?</summary><p>Yes. Forms, dates and limits stay readable.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="close" id="check" aria-labelledby="close-title">
+      <div class="container close__grid">
+        <h2 id="close-title">See what your last policy changed</h2>
+        <div class="close__body">
+          <ol class="close__steps">
+            <li>Email the binder, quote and issued policy.</li>
+            <li>We check every form against what was bound.</li>
+            <li>You get cited findings, signed by a reviewer.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn btn--band" href="mailto:pavan@trydaymark.in?subject=Free%20policy%20check&amp;body=Attached%3A%20the%20binder%20(and%20quote%2C%20if%20we%20have%20it)%20and%20the%20issued%20policy.%0A%0AMGA%3A%0ACarrier%3A%0ALine%20of%20business%3A">Get a free policy check</a>
+            <button class="btn btn--band-quiet" type="button" data-copy="pavan@trydaymark.in">Copy email address</button>
+          </div>
+          <p class="close__addr" data-copy-status aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot__row">
+      <picture>
+        <source srcset="assets/lockup-horizontal-reversed.svg" media="(prefers-color-scheme: dark)">
+        <img src="assets/lockup-horizontal.svg" width="114" height="32" alt="Daymark">
+      </picture>
+      <p>Policy checking and bordereaux for MGAs.</p>
+      <p><a href="mailto:pavan@trydaymark.in">pavan@trydaymark.in</a></p>
+      <p>© 2026 Daymark</p>
+    </div>
+  </footer>
+
+  <script>
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' }) : null;
+    document.querySelectorAll('[data-reveal]').forEach((el) => (io ? io.observe(el) : el.classList.add('is-in')));
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      const status = document.querySelector('[data-copy-status]');
+      if (!navigator.clipboard) { btn.hidden = true; return; }
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(btn.dataset.copy); status.textContent = 'Address copied.'; }
+        catch { status.textContent = 'Copying failed. The address is pavan@trydaymark.in.'; }
+      });
+    });
+  </script>
+</body>
+</html>

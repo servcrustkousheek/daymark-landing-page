@@ -1,0 +1,76 @@
+OUTSOURCING_WORLD
+│
+├── 1. BPO (Business Process Outsourcing — Process Execution)
+│   ├── Front-Office (Customer-Facing / CX Operations)
+│   │   ├── Customer Support (Inbound voice, live chat, Zendesk/Freshdesk tickets)
+│   │   ├── Technical Support (Tier 1 & Tier 2 troubleshooting)
+│   │   ├── Sales & Lead Gen (Outbound cold calling, SDR appointment setting)
+│   │   └── Retention & Collections (Churn prevention, overdue invoice follow-ups)
+│   │
+│   └── Back-Office (Horizontal — Needed by All Industries)
+│       ├── Data Entry & Document Processing (OCR cleanup, form digitization)
+│       ├── Admin & Virtual Assistance (Calendar, inbox, travel, CRM hygiene)
+│       ├── HR & Recruitment (RPO)
+│       │   ├── Resume Sourcing & LinkedIn Outreach
+│       │   ├── Interview Scheduling & Candidate Screening
+│       │   └── Payroll & Benefits Administration
+│       └── Marketing & RevOps
+│           ├── HubSpot / Salesforce Administration
+│           ├── SEO, Paid Ads Management & Social Media Moderation
+│           └── E-commerce Catalog Management (Amazon/Shopify listings)
+│
+├── 2. INDUSTRY-SPECIFIC BPO & KPO (High-Margin, Domain-Heavy)
+│   ├── Insurance (P&C, Life, Health, London Market)
+│   │   ├── Delegated Authority / MGA Operations
+│   │   │   ├── Policy Checking (Policy vs. Quote / Temporary Binder)  <-- Your niche
+│   │   │   ├── Binder Compliance & Pre-Audit (Policy vs. Binding Authority)
+│   │   │   └── Bordereaux Reconciliation (Risk, Premium & Claims spreadsheets)
+│   │   ├── Agency & Broker Support
+│   │   │   ├── Certificate of Insurance (COI) Issuance
+│   │   │   ├── Submission Intake & Loss Run Analysis
+│   │   │   └── Endorsements, Renewals & Policy Cancellation Processing
+│   │   └── Claims Operations
+│   │       ├── FNOL (First Notice of Loss) Intake
+│   │       ├── Claims Adjudication & Subrogation Support
+│   │       └── Fraud Detection & Desk Adjusting Support
+│   │
+│   ├── Healthcare (RCM — Revenue Cycle Management)
+│   │   ├── Front-End RCM (Patient scheduling, insurance eligibility, prior authorizations)
+│   │   ├── Mid-Cycle RCM (Medical coding [CPC/CCS], clinical documentation, virtual scribing)
+│   │   └── Back-End RCM (Medical billing, denial management, AR follow-up, payment posting)
+│   │
+│   ├── Finance & Accounting (FAO)
+│   │   ├── Bookkeeping & General Ledger (QuickBooks, Xero, NetSuite)
+│   │   ├── Accounts Payable (AP) & Accounts Receivable (AR)
+│   │   ├── Tax Prep Support (US 1040/1120/1065 prep for CPA firms; UK VAT/MTD)
+│   │   ├── Financial Planning & Analysis (FP&A, budgeting, investor reporting)
+│   │   └── Audit Support & Bank Reconciliation
+│   │
+│   ├── Legal (LPO — Legal Process Outsourcing)
+│   │   ├── Contract Lifecycle Management (Drafting, redlining, abstraction)
+│   │   ├── Personal Injury / Mass Tort Intake & Medical Record Summaries
+│   │   ├── Litigation Support & e-Discovery (Document review)
+│   │   └── IP & Patent Research / Immigration Paperwork Prep
+│   │
+│   ├── Real Estate & Mortgage
+│   │   ├── Property Management (Tenant comms, maintenance dispatch, lease abstraction)
+│   │   ├── Mortgage Processing (Loan setup, income/asset verification, underwriting support)
+│   │   └── Title & Escrow Support (Title search, closing disclosure prep)
+│   │
+│   └── Logistics, Freight & Supply Chain
+│       ├── Freight Dispatch & Carrier Onboarding (US trucking/brokerage)
+│       ├── Track & Trace (Live shipment monitoring, detention/layover tracking)
+│       └── Freight Audit & Bill of Lading (BOL) Reconciliation
+│
+├── 3. ITO (Information Technology Outsourcing — Tech & Engineering)
+│   ├── Software & Product Engineering (Full-stack, mobile, legacy modernization)
+│   ├── Cloud, DevOps & Infrastructure (AWS/Azure management, 24/7 NOC monitoring)
+│   ├── QA & Testing (Manual, automated, security/penetration testing)
+│   ├── Cybersecurity (SOC monitoring, compliance audits — SOC 2, ISO 27001)
+│   └── ERP & Enterprise Systems (SAP, Oracle, Microsoft Dynamics, ServiceNow)
+│
+└── 4. AI & DATA OPERATIONS (Human-in-the-Loop Layer)
+    ├── Data Annotation & Labeling (Text, vision, medical/legal domain datasets)
+    ├── RLHF & Model Evaluation (Domain experts grading AI outputs)
+    ├── AI-Workflow Exception Handling (Reviewing edge cases AI flags)
+    └── Content Moderation & Trust/Safety (Platform policy enforcement)

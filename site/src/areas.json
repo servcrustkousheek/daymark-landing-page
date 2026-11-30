@@ -1,0 +1,49 @@
+{
+  "groups": [
+    { "id": "every", "name": "Every business", "areas": ["back-office", "front-office"] },
+    { "id": "industry", "name": "Your industry", "areas": ["healthcare-rcm", "insurance", "finance-accounting", "legal", "real-estate-mortgage", "logistics"] },
+    { "id": "tech", "name": "Tech and AI", "areas": ["engineering-it", "ai-data-operations"] }
+  ],
+  "lead": ["healthcare-rcm", "back-office", "front-office"],
+  "areas": {
+    "healthcare-rcm": {
+      "name": "Healthcare RCM",
+      "short": "Eligibility, prior auth, coding, billing and denials",
+      "title": "Outsourced medical billing and revenue cycle management",
+      "description": "Daymark runs eligibility, prior authorization, coding, billing, denials and AR follow-up for US practices. Credentialed specialists check every item, under a HIPAA BAA.",
+      "h1": "Denials worked, not handed back.",
+      "lede": "Eligibility to payment posting, checked by credentialed specialists, under a HIPAA BAA.",
+      "returns": "Claims worked to payment, each action traceable to the EOB or chart.",
+      "sample": {
+        "title": "Example Family Practice",
+        "subtitle": "Denial worklist",
+        "state": "1 with reviewer",
+        "columns": ["Claim", "Denial", "Action", "Source", "Status"],
+        "rows": [
+          { "cells": ["<code>CLM-1042</code>", "<code>CO-197</code> no prior auth", "Auth found, claim resubmitted", "<span class=\"cite\">EOB line 4</span>"], "status": "ok", "statusText": "Signed off" },
+          { "cells": ["<code>CLM-1057</code>", "<code>CO-16</code> missing info", "Modifier added, resubmitted", "<span class=\"cite\">EOB line 2</span>"], "status": "ok", "statusText": "Signed off" },
+          { "cells": ["<code>CLM-1063</code>", "<code>CO-50</code> necessity", "Appeal drafted from chart notes", "<span class=\"cite\">chart p.3</span>"], "status": "wait", "statusText": "With reviewer" }
+        ],
+        "caption": "Sample worklist for an example practice."
+      },
+      "services": [
+        { "id": "eligibility", "name": "Eligibility and benefits", "does": "Coverage verified before the visit.", "returns": "A verified eligibility note on every appointment." },
+        { "id": "prior-auth", "name": "Prior authorization", "does": "Requests prepared, submitted and chased with payers.", "returns": "Approval on file, or the gap flagged before the visit." },
+        { "id": "coding", "name": "Medical coding", "does": "Charts coded by credentialed coders.", "returns": "Coded claims with the chart line behind each code." },
+        { "id": "billing", "name": "Billing and claim submission", "does": "Claims scrubbed and submitted to payers.", "returns": "A submission log, each rejection listed with its fix." },
+        { "id": "denials", "name": "Denial management", "does": "Denials worked, corrected, resubmitted or appealed.", "returns": "Resubmissions and appeals, not a spreadsheet of problems." },
+        { "id": "ar-follow-up", "name": "AR follow-up", "does": "Aging claims chased with payers.", "returns": "A status and next action on every open claim." },
+        { "id": "payment-posting", "name": "Payment posting", "does": "ERAs and EOBs posted and reconciled.", "returns": "Posted payments that tie to the deposit." }
+      ],
+      "trust": [
+        { "title": "HIPAA BAA first", "text": "We sign a business associate agreement before any patient data moves." },
+        { "title": "PHI never downloaded", "text": "Specialists work in remote desktops on US-hosted systems." }
+      ],
+      "faqs": [
+        { "q": "Do you work in our practice management system?", "a": "Usually, yes, through access you grant and can revoke. We confirm the setup on the scoping call." },
+        { "q": "Can we hand off just denials?", "a": "Yes. Start with one workflow, such as denials or prior auth, and add more when you are ready." }
+      ],
+      "paired": ["back-office", "front-office"]
+    }
+  }
+}
