@@ -2,7 +2,7 @@ name: Deploy site to GitHub Pages
 
 on:
   push:
-    branches: [feature/wow-motion]
+    branches: [main, feature/wow-motion]
   workflow_dispatch:
 
 permissions:
