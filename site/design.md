@@ -35,5 +35,13 @@ Dark mode swaps the same roles (Night, Night Surface, Mist, Signal Light) under 
 ## Motion
 - Character: calm. One reveal per page (sample rows settle, 8px rise, 60ms stagger). Decelerating easing `cubic-bezier(.2,0,0,1)`, never a bounce, figures never count up. Under reduced motion everything ends at once.
 
+## Variants
+- Motion moments (all decelerate, none bounce, figures never count up; reduced motion shows every end state):
+  1. Logo build in the nav, once per visit (horizon, sun, reflection; 1200ms).
+  2. Live ledger in every hero: queued, scanned, flagged, verified (check stroke and Signal underline sweep), final; loops with a Pause control and shows the finished state whenever paused, hovered, focused or off-screen.
+  3. Source preview on every citation: a popover document with the cited line under a 12% Signal band.
+  4. Home only: one pinned scroll chapter (scroll-choreography § 1) moving a sample document from scope to signed off, the sun rising behind the horizon.
+  5. Close band: the Meridian at scale, its sun rising once when the band arrives. The sun is Signal Light here by the brand rule: Signal on Chart Ink fails contrast (2.91:1), so on Ink or Night grounds the sun switches to Signal Light.
+
 ## Exports
 `tokens.css` in this project.

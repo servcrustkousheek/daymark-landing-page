@@ -45,6 +45,7 @@ const ICON = {
   reviewer: '<circle cx="12" cy="8" r="3.75"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
   search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
   chevron: '<path d="M6 9.5l6 6 6-6"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
 };
 const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`;
 const STATUS_ICON = { ok: 'ok', wait: 'wait', bad: 'flag' };
@@ -74,15 +75,20 @@ function head({ root, title, description, path = '', jsonld = [] }) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="${root}styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('dm-logo'))document.documentElement.classList.add('logo-seen')}catch(e){}</script>
   ${jsonld.map(ld).join('\n  ')}
 </head>`;
 }
 
-const logo = (root, w, h) => `<picture>
-          <source srcset="${root}assets/lockup-horizontal-reversed.svg" media="(prefers-color-scheme: dark)">
-          <img src="${root}assets/lockup-horizontal.svg" width="${w}" height="${h}" alt="Daymark">
-        </picture>`;
+const LOGO_INNER = readFileSync(join(SRC, '..', '..', 'identity', 'logo', 'lockup-horizontal.svg'), 'utf8')
+  .replace(/^[\s\S]*?<\/title>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replace('fill="#C2410C"', 'class="lg-sun"')
+  .replace('<path d="M5 25h38" stroke="#13283B" stroke-width="2.5"/>', '<path class="lg-horizon" d="M5 25h38" pathLength="1"/>')
+  .replace(/<path d="(M11\.35 28[^"]*)" fill="none" stroke="#13283B" stroke-width="2"\/>/, '<path class="lg-reflect" d="$1" pathLength="1"/>')
+  .replace('fill="#13283B"', 'class="lg-ink"');
+if (/#[0-9A-F]{6}/i.test(LOGO_INNER)) throw new Error('logo still carries a literal colour');
+const logo = (w, h) => `<svg class="logo" viewBox="0 0 170.51 48" width="${w}" height="${h}" role="img" aria-label="Daymark">${LOGO_INNER}</svg>`;
 
 function nav(root, current = '') {
   const cols = data.groups.map((g) => `<div class="menu__col">
@@ -95,7 +101,7 @@ function nav(root, current = '') {
   <header class="nav">
     <div class="container nav__row">
       <a class="nav__brand" href="${page(root)}" aria-label="Daymark home">
-        ${logo(root, 142, 40)}
+        ${logo(142, 40)}
       </a>
       <nav class="nav__links" aria-label="Main">
         <details class="menu">
@@ -121,7 +127,7 @@ function footer(root) {
   return `<footer class="foot">
     <div class="container foot__grid">
       <div class="foot__brand">
-        ${logo(root, 114, 32)}
+        ${logo(114, 32)}
         <p>Outsourced operations, checked before delivery.</p>
       </div>
       ${cols}
@@ -137,7 +143,10 @@ function footer(root) {
 function closeBand(topic, trust = [], steps = true) {
   return `<section class="close" id="book" aria-labelledby="close-title">
       <div class="container close__grid">
-        <h2 id="close-title">What do you keep redoing?</h2>
+        <div class="close__side">
+          <h2 id="close-title">What do you keep redoing?</h2>
+          <svg class="meridian logo" viewBox="0 0 400 230" aria-hidden="true" focusable="false"><path class="meridian__sun" d="M110 120a90 90 0 0 1 180 0z"/><path class="meridian__horizon" d="M68 120h264" pathLength="1"/><path class="meridian__reflect" d="M112.4 141a90 90 0 0 0 175.2 0" pathLength="1"/></svg>
+        </div>
         <div class="close__body">
           ${steps ? `<ol class="close__steps">
             <li>Email us the work you want off your desk.</li>
@@ -155,56 +164,54 @@ function closeBand(topic, trust = [], steps = true) {
     </section>`;
 }
 
-function chain({ compact = false } = {}) {
+function chain({ compact = false, vertical = false } = {}) {
   const steps = [
-    ['Scoping call', 'We agree what done means and how it gets checked.'],
-    ['Sample batch', 'Your real work, finished, before you commit.'],
-    ['Specialist review', 'Software drafts. A credentialed specialist clears and signs off.'],
-    ['Delivered', 'Finished work from a named team, sources traceable.'],
+    ['Scoping call', 'We agree what done means.'],
+    ['Sample batch', 'Your real work, before you commit.'],
+    ['Specialist review', 'Software drafts; a specialist signs off.'],
+    ['Delivered', 'Finished work, sources traceable.'],
   ];
-  return `<ol class="chain__line${compact ? ' chain__line--compact' : ''}" aria-label="How work moves through Daymark">
+  return `<ol class="chain__line${compact ? ' chain__line--compact' : ''}${vertical ? ' chain__line--vertical' : ''}" aria-label="How work moves through Daymark">
           ${steps.map(([t, p], i) => `<li${i === steps.length - 1 ? ' class="is-sun"' : ''}><h3>${t}</h3>${compact ? '' : `<p>${p}</p>`}</li>`).join('\n          ')}
         </ol>`;
 }
 
+let SOURCE_ID = 0;
+function citeButton(text, hitText) {
+  const id = `src-${++SOURCE_ID}`;
+  const n = parseInt((strip(text).match(/(\d+)/) || [])[1] || '3', 10);
+  const start = Math.max(1, n - 2);
+  const widths = [78, 62, 0, 86, 56];
+  const lines = [0, 1, 2, 3, 4].map((k) => {
+    const ln = start + k;
+    const hit = ln === n;
+    return `<span class="source__line${hit ? ' is-hit' : ''}"><span class="source__ln">${ln}</span>${hit ? `<span class="source__text">${attr(hitText)}</span>` : `<span class="bar" aria-hidden="true" style="--w:${widths[k] || 70}%"></span>`}</span>`;
+  }).join('');
+  return `<button class="cite" type="button" popovertarget="${id}"><span class="visually-hidden">Show source: </span>${text}</button><span class="source" id="${id}" popover><span class="source__head"><b>Source</b> <span>${text}</span></span><span class="source__doc">${lines}</span><span class="source__note">Sample source for an example client.</span></span>`;
+}
+
 function ledger(sample, slot) {
   const n = sample.columns.length;
-  return `<figure class="check" data-slot="${slot}" data-kind="product" data-alt="${attr(`${sample.subtitle} for ${sample.title}, each item checked and cited to its source`)}">
+  const hit = (r) => r.cells.slice(0, 2).map(strip).join(', ').slice(0, 56);
+  const cell = (c, r) => c.replace(/<span class="cite">([\s\S]*?)<\/span>/g, (_, t) => citeButton(t, hit(r)));
+  return `<figure class="check" data-slot="${slot}" data-kind="product" data-live data-alt="${attr(`${sample.subtitle} for ${sample.title}, each item checked and cited to its source`)}">
           <div class="check__head">
             <p class="check__meta"><b>${sample.title}</b> <span>${sample.subtitle}</span></p>
-            <p class="check__state">${icon('sign')}${sample.state}</p>
+            <p class="check__state">${icon('sign')}<span data-state>${sample.state}</span></p>
           </div>
+          <div class="check__body">
           <table class="check__table">
             <thead><tr>${sample.columns.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>
             <tbody>
-              ${sample.rows.map((r, i) => `<tr data-reveal style="--i:${i}">${r.cells.map((c, j) => j === 0 ? `<th scope="row">${c}</th>` : `<td data-label="${attr(sample.columns[j])}"><span>${c}</span></td>`).join('')}<td data-label="${attr(sample.columns[n - 1])}"><span class="status status--${r.status}">${icon(STATUS_ICON[r.status] || 'ok')}${r.statusText}</span></td></tr>`).join('\n              ')}
+              ${sample.rows.map((r) => `<tr data-final="${r.status}">${r.cells.map((c, j) => j === 0 ? `<th scope="row">${cell(c, r)}</th>` : `<td data-label="${attr(sample.columns[j])}"><span>${cell(c, r)}</span></td>`).join('')}<td data-label="${attr(sample.columns[n - 1])}"><span class="status status--${r.status}" data-text="${attr(r.statusText)}">${icon(STATUS_ICON[r.status] || 'ok')}<span>${r.statusText}</span></span></td></tr>`).join('\n              ')}
             </tbody>
           </table>
-          <figcaption data-keep>${sample.caption}</figcaption>
+          </div>
+          <figcaption data-keep><span>${sample.caption}</span><button class="loop-toggle" type="button" data-loop-toggle hidden>Pause</button></figcaption>
         </figure>`;
 }
 
-const SCRIPT = `<script>
-    (function () {
-      var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -5% 0px' }) : null;
-      document.querySelectorAll('[data-reveal]').forEach(function (el) { io ? io.observe(el) : el.classList.add('is-in'); });
-
-      var menu = document.querySelector('.menu');
-      if (menu) {
-        document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
-        menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
-      }
-
-      document.querySelectorAll('[data-copy]').forEach(function (btn) {
-        var status = document.querySelector('[data-copy-status]');
-        if (!navigator.clipboard) { btn.hidden = true; return; }
-        btn.addEventListener('click', function () {
-          navigator.clipboard.writeText(btn.dataset.copy).then(function () { status.textContent = 'Address copied.'; }, function () { status.textContent = 'Copying failed. The address is ' + btn.dataset.copy + '.'; });
-        });
-      });
-    })();
-  </script>`;
+const scriptTag = (root) => `<script src="${root}site.js" defer></script>`;
 
 // ---------- home ----------
 function home() {
@@ -236,7 +243,7 @@ function home() {
   const panels = AREAS.map((a) => `<section class="panel" id="p-${a.slug}" aria-labelledby="h-${a.slug}">
             <h3 id="h-${a.slug}">${a.name}</h3>
             <p class="panel__short">${a.short}.</p>
-            <ul class="panel__list">${a.services.map((s) => `<li><a href="${page(root, a.slug)}#${s.id}">${s.name}</a></li>`).join('')}</ul>
+            <ul class="panel__list">${a.services.map((s, k) => `<li style="--i:${k}"><a href="${page(root, a.slug)}#${s.id}">${s.name}</a></li>`).join('')}</ul>
             <p class="panel__returns">${a.returns}</p>
             <a class="btn btn--quiet" href="${page(root, a.slug)}">See ${a.name.charAt(0).toLowerCase() === a.name.charAt(0) ? a.name : a.name}</a>
           </section>`).join('\n          ');
@@ -301,14 +308,42 @@ function home() {
           ${panels}
           </div>
         </div>
-        <div class="results" id="results" aria-live="polite" hidden></div>
+        <div class="results" id="results" aria-live="polite" data-none-href="${callLink('Something not on the list')}" data-lead="${data.lead[0]}" hidden></div>
       </div>
     </section>
 
-    <section class="how" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <h2 id="how-title">Checked before it reaches you</h2>
-        ${chain()}
+    <section class="chapter" id="how" aria-labelledby="how-title">
+      <div class="chapter__track">
+        <div class="container chapter__pin">
+          <div class="chapter__text">
+            <h2 id="how-title">Checked before it reaches you</h2>
+            ${chain({ vertical: true })}
+          </div>
+          <figure class="stage" aria-label="Diagram: one sample document moving through Daymark, from scoping to signed-off delivery">
+            <div class="stage__frame">
+              <div class="stage__layer stage__scope" aria-hidden="true">
+                <div class="doc doc--note"><p class="doc__title">What done means</p><ul class="doc__checks"><li>${icon('ok')}PO matched</li><li>${icon('ok')}Tax split checked</li><li>${icon('ok')}Item sign-off</li></ul></div>
+              </div>
+              <div class="stage__layer stage__batch" aria-hidden="true">
+                ${['INV-2043', 'INV-2042', 'INV-2041'].map((id, k) => `<div class="doc doc--mini" style="--k:${k}"><p class="doc__id"><code>${id}</code></p><span class="bar" style="--w:72%"></span><span class="bar" style="--w:54%"></span><span class="bar" style="--w:64%"></span></div>`).join('')}
+              </div>
+              <div class="stage__layer stage__review" aria-hidden="true">
+                <div class="doc">
+                  <p class="doc__id"><code>INV-2041</code></p>
+                  <dl class="doc__fields"><div><dt>Supplier</dt><dd>Example Co.</dd></div><div><dt>PO</dt><dd><code>PO-1187</code></dd></div><div class="is-flag"><dt>Amount</dt><dd><code>$4,200.00</code></dd></div><div><dt>Tax</dt><dd><code>$0.00</code></dd></div></dl>
+                  <p class="doc__flag">${icon('flag')}PO says <code>$4,020.00</code></p>
+                  <p class="doc__review">${icon('ok')}Signed</p>
+                </div>
+              </div>
+              <div class="stage__layer stage__deliver">
+                <span class="stage__sunwrap" aria-hidden="true"><svg class="stage__sun diagram" viewBox="0 0 200 100" focusable="false"><path d="M20 100a80 80 0 0 1 160 0z"/></svg></span>
+                <div class="doc doc--final"><p class="doc__id"><code>INV-2041</code></p><span class="bar" style="--w:72%"></span><span class="bar" style="--w:54%"></span><p class="status status--ok">${icon('ok')}<span>Signed off</span></p><p class="doc__cite">Against <span class="cite-static">PO-1187 line 2</span></p></div>
+                <span class="stage__horizon" aria-hidden="true"></span>
+              </div>
+            </div>
+            <figcaption>Sample document, example client.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -328,36 +363,7 @@ function home() {
   </main>
   ${footer(root)}
   <script id="search-index" type="application/json">${JSON.stringify(searchIndex).replace(/</g, '\\u003c')}</script>
-  <script>
-    (function () {
-      var finder = document.querySelector('[data-finder]');
-      var links = finder.querySelectorAll('[data-area]');
-      var panels = finder.querySelectorAll('.panel');
-      finder.classList.add('is-tabbed');
-      function show(slug, focus) {
-        panels.forEach(function (p) { p.hidden = p.id !== 'p-' + slug; });
-        links.forEach(function (l) { if (l.dataset.area === slug) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
-        if (focus) document.getElementById('h-' + slug).focus({ preventScroll: true });
-      }
-      links.forEach(function (l) { l.addEventListener('click', function (e) { e.preventDefault(); show(l.dataset.area, false); }); });
-      var start = location.hash.indexOf('#p-') === 0 ? location.hash.slice(3) : '${data.lead[0]}';
-      show(document.getElementById('p-' + start) ? start : '${data.lead[0]}', false);
-
-      var items = JSON.parse(document.getElementById('search-index').textContent);
-      var q = document.getElementById('q'), out = document.getElementById('results');
-      function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-      q.addEventListener('input', function () {
-        var terms = q.value.toLowerCase().split(/\\s+/).filter(Boolean);
-        if (!terms.length) { out.hidden = true; finder.hidden = false; out.innerHTML = ''; return; }
-        var hits = items.filter(function (it) { var hay = (it.n + ' ' + it.d + ' ' + it.a + ' ' + it.k).toLowerCase(); return terms.every(function (t) { return hay.indexOf(t) !== -1; }); });
-        finder.hidden = true; out.hidden = false;
-        out.innerHTML = hits.length
-          ? '<p class="results__count">' + hits.length + (hits.length === 1 ? ' service' : ' services') + '</p><ul>' + hits.slice(0, 12).map(function (it) { return '<li><a href="' + it.h + '"><b>' + esc(it.n) + '</b><span>' + esc(it.a) + '</span></a><p>' + esc(it.d) + '</p></li>'; }).join('') + '</ul>'
-          : '<p class="results__none">Nothing matches “' + esc(q.value) + '”. <a href="${callLink('Something not on the list')}">Email us what you need</a> and we will tell you plainly whether we can do it.</p>';
-      });
-    })();
-  </script>
-  ${SCRIPT}
+  ${scriptTag(root)}
 </body>
 </html>
 `;
@@ -429,7 +435,7 @@ function area(a) {
     ${closeBand(a.name, a.trust, false)}
   </main>
   ${footer(root)}
-  ${SCRIPT}
+  ${scriptTag(root)}
 </body>
 </html>
 `;
@@ -474,7 +480,7 @@ function legal(slug) {
     </div>
   </main>
   ${footer(root)}
-  ${SCRIPT}
+  ${scriptTag(root)}
 </body>
 </html>
 `;
